@@ -217,7 +217,7 @@ const tableSetting = useStorage(
     singleLine: true, // 垂直
   },
   localStorage,
-  { listenToStorageChanges: true }
+  { listenToStorageChanges: true },
 );
 
 // 设置边框组件
@@ -243,7 +243,7 @@ const SettingBorder = defineComponent({
             checked.value = value;
           },
         },
-        () => props.title
+        () => props.title,
       );
   },
 });

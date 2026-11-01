@@ -191,7 +191,7 @@ const submitForm = (val: Config.Form) =>
     () => {
       drawerFormRef.value?.close();
       handleQuery();
-    }
+    },
   );
 
 /**

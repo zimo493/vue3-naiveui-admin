@@ -198,7 +198,7 @@ class ThreeD {
       this.transIn.sz,
       this.transIn.rot,
       this.transIn.pos,
-      cam.disp
+      cam.disp,
     );
   }
 }
@@ -252,7 +252,7 @@ class ParticleSystem {
         sz: { x: 0, y: 0, z: 0 },
         rot: { x: 20, y: -20, z: 0 },
         pos,
-      })
+      }),
     );
 
     this.calculations.push({
@@ -317,7 +317,7 @@ class ParticleSystem {
       particle.transOut.p,
       particle.transOut.x,
       particle.transOut.y,
-      particle.transOut.p * 2
+      particle.transOut.p * 2,
     );
 
     this.ctx.globalCompositeOperation = "lighter";
@@ -333,7 +333,7 @@ class ParticleSystem {
       particle.transOut.p * 2,
       0,
       Math.PI * 2,
-      false
+      false,
     );
     this.ctx.fill();
     this.ctx.closePath();

@@ -9,12 +9,7 @@ import tsEslint from "typescript-eslint";
 // Vue支持
 import vuePlugin from "eslint-plugin-vue";
 
-// 代码风格与格式化
-import eslintConfigPrettier from "eslint-config-prettier";
-import prettierPlugin from "eslint-plugin-prettier";
-
-// 代码风格规则
-import stylistic from "@stylistic/eslint-plugin";
+import skipFormatting from "@vue/eslint-config-prettier/skip-formatting";
 
 // 自动导入的全局变量
 import autoImportGlobals from "./.eslintrc-auto-import.json";
@@ -69,34 +64,10 @@ export default defineConfig(
   // 通用规则（JS/TS/Vue 共享）
   {
     files: ["**/*.{js,mjs,cjs,ts,tsx,vue}"],
-    plugins: {
-      "@stylistic": stylistic,
-    },
     rules: {
       // 开发辅助
       "no-console": isDevelopment ? "off" : "warn",
       "no-debugger": isDevelopment ? "off" : "warn",
-
-      // 代码风格
-      "@stylistic/no-trailing-spaces": "error", // 禁止行尾空格
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-        {
-          max: 1, // 最多允许连续的空行数
-          maxEOF: 1, // 文件末尾最多允许的空行数
-          maxBOF: 0, // 文件开头不允许空行
-        },
-      ],
-      "@stylistic/padding-line-between-statements": [
-        "error",
-        { blankLine: "always", prev: "*", next: "return" }, // return 语句前需要空行
-        { blankLine: "always", prev: ["const", "let", "var"], next: "*" }, // 变量声明后需要空行
-        { blankLine: "any", prev: ["const", "let", "var"], next: ["const", "let", "var"] }, // 连续变量声明之间空行可选
-        { blankLine: "always", prev: "directive", next: "*" }, // 指令后需要空行
-        { blankLine: "always", prev: "import", next: "*" }, // import 语句后需要空行
-        { blankLine: "any", prev: "import", next: "import" }, // 连续 import 之间空行可选
-        { blankLine: "always", prev: ["case", "default"], next: "*" }, // case/default 后需要空行
-      ],
 
       // 变量使用
       "no-unused-vars": [
@@ -193,9 +164,6 @@ export default defineConfig(
         },
       },
     },
-    plugins: {
-      "@stylistic": stylistic,
-    },
     rules: {
       // 基础规则
       "no-undef": "off", // TypeScript 已处理此问题
@@ -229,16 +197,6 @@ export default defineConfig(
         },
       ],
 
-      // 代码风格 - 添加空行规则到 Vue 文件
-      "@stylistic/no-multiple-empty-lines": [
-        "error",
-        {
-          max: 1, // 最多允许连续的空行数
-          maxEOF: 1, // 文件末尾最多允许的空行数
-          maxBOF: 0, // 文件开头不允许空行
-        },
-      ],
-
       // 模板规则
       "vue/html-self-closing": [
         "error",
@@ -255,20 +213,5 @@ export default defineConfig(
     },
   },
 
-  // Prettier 配置（放最后，覆盖冲突的格式规则）
-  {
-    plugins: {
-      prettier: prettierPlugin,
-    },
-    rules: {
-      ...eslintConfigPrettier.rules,
-      "prettier/prettier": [
-        "error",
-        { endOfLine: "auto" }, // 自动识别换行符
-        { usePrettierrc: true },
-      ],
-      "arrow-body-style": "error", // 箭头函数体要求使用简洁写法
-      "prefer-arrow-callback": "off",
-    },
-  }
+  skipFormatting,
 );

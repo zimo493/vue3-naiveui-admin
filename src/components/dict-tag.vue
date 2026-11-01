@@ -27,7 +27,7 @@ export default defineComponent({
 
     // 将value转换为数组
     const valueArray = computed(() =>
-      Array.isArray(value.value) ? value.value : value.value.toString().split(separator.value)
+      Array.isArray(value.value) ? value.value : value.value.toString().split(separator.value),
     );
 
     // 获取有效的选项
@@ -37,7 +37,7 @@ export default defineComponent({
         const option = options.value.find((opt) => opt.value === valueStr);
 
         return option || { value: valueStr, label: valueStr, tagType: undefined };
-      })
+      }),
     );
 
     return () => (

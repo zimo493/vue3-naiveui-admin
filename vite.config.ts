@@ -86,7 +86,7 @@ export default defineConfig(({ mode }) => {
                       dist: resolve(__dirname, ".deploy/mock-server"),
                     },
                   }
-                : {}
+                : {},
             ),
           ]
         : []),
@@ -132,7 +132,7 @@ export default defineConfig(({ mode }) => {
         compiler: "vue3",
         customCollections: {
           "svg-icons": FileSystemIconLoader("src/assets/svg-icons", (svg) =>
-            svg.replace(/^<svg /, '<svg fill="currentColor" width="1.2em" height="1.2em"')
+            svg.replace(/^<svg /, '<svg fill="currentColor" width="1.2em" height="1.2em"'),
           ),
         },
       }),
@@ -217,7 +217,7 @@ export default defineConfig(({ mode }) => {
             // 其他工具库合并打包
             if (
               /[\\/]node_modules[\\/](axios|dayjs|radash|colord|qs|js-cookie|jsencrypt|nprogress)[\\/]/.test(
-                id
+                id,
               )
             ) {
               return "utils";

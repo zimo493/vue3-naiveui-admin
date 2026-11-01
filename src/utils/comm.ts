@@ -12,7 +12,7 @@ import { $t } from "./i18n";
 export const InquiryBox = (
   content: string,
   type: "success" | "warning" | "error" = "warning",
-  title = $t("common.sysTip")
+  title = $t("common.sysTip"),
 ): Promise<boolean> =>
   new Promise((resolve, reject) => {
     window.$dialog[type]({
@@ -79,7 +79,7 @@ export const exportFile = (fileData: BlobPart, fileType: MIMETYPE, fileName: str
 export const parseTime = (
   time: Date | string | number,
   pattern = "YYYY-MM-DD HH:mm:ss",
-  locale: "zh-CN" | "en-US" = "zh-CN"
+  locale: "zh-CN" | "en-US" = "zh-CN",
 ): string => {
   // 验证输入
   if (time === null || time === undefined) {
@@ -156,7 +156,7 @@ export const parseTime = (
   // 使用正则表达式替换占位符
   return pattern.replace(
     /YYYY|YY|MM|M|DD|D|HH|H|hh|h|mm|m|ss|s|SSS|A|dd|d/g,
-    (match) => formatMap[match] || match
+    (match) => formatMap[match] || match,
   );
 };
 

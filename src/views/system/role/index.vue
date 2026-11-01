@@ -147,89 +147,87 @@ const columns = ref<DataTableColumns<Role.VO>>([
   },
 ]);
 
-const editFormConfig = computed(
-  (): DialogForm.Form => ({
-    config: [
-      { name: "name", label: t("tableHeader.roleName") },
-      { name: "code", label: t("tableHeader.roleCode") },
-      {
-        name: "dataScope",
-        label: t("role.dataPermission"),
-        component: "select",
-        props: {
-          options: [
-            { label: t("role.allData"), value: 1 },
-            { label: t("role.departmentData"), value: 2 },
-            { label: t("role.currentDepartmentData"), value: 3 },
-            { label: t("role.selfData"), value: 4 },
-            { label: t("role.customDepartmentData"), value: CUSTOM_DATA_ACCESS },
-          ],
-        },
-      },
-      {
-        name: "deptIds",
-        label: t("tableHeader.deptName"),
-        component: "tree-select",
-        hidden: modelValue.value.dataScope !== CUSTOM_DATA_ACCESS,
-        props: {
-          options: deptOptions.value,
-          keyField: "value",
-          multiple: true,
-          cascade: false,
-        },
-      },
-      {
-        name: "status",
-        label: t("tableHeader.status"),
-        component: "radio",
-        props: { options: statusOptions.value },
-      },
-      { name: "sort", label: t("tableHeader.sort"), component: "number" },
-    ],
-    props: {
-      rules: {
-        name: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.roleName"),
-            trigger: "blur",
-          },
-        ],
-        code: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.roleCode"),
-            trigger: "blur",
-          },
-        ],
-        dataScope: [
-          {
-            required: true,
-            type: "number",
-            message: t("select") + t("role.dataPermission"),
-            trigger: "change",
-          },
-        ],
-        deptIds: [
-          {
-            required: true,
-            type: "array",
-            message: t("select") + t("tableHeader.deptName"),
-            trigger: "change",
-          },
-        ],
-        status: [
-          {
-            required: true,
-            type: "number",
-            message: t("select") + t("tableHeader.status"),
-            trigger: "change",
-          },
+const editFormConfig = computed((): DialogForm.Form => ({
+  config: [
+    { name: "name", label: t("tableHeader.roleName") },
+    { name: "code", label: t("tableHeader.roleCode") },
+    {
+      name: "dataScope",
+      label: t("role.dataPermission"),
+      component: "select",
+      props: {
+        options: [
+          { label: t("role.allData"), value: 1 },
+          { label: t("role.departmentData"), value: 2 },
+          { label: t("role.currentDepartmentData"), value: 3 },
+          { label: t("role.selfData"), value: 4 },
+          { label: t("role.customDepartmentData"), value: CUSTOM_DATA_ACCESS },
         ],
       },
     },
-  })
-);
+    {
+      name: "deptIds",
+      label: t("tableHeader.deptName"),
+      component: "tree-select",
+      hidden: modelValue.value.dataScope !== CUSTOM_DATA_ACCESS,
+      props: {
+        options: deptOptions.value,
+        keyField: "value",
+        multiple: true,
+        cascade: false,
+      },
+    },
+    {
+      name: "status",
+      label: t("tableHeader.status"),
+      component: "radio",
+      props: { options: statusOptions.value },
+    },
+    { name: "sort", label: t("tableHeader.sort"), component: "number" },
+  ],
+  props: {
+    rules: {
+      name: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.roleName"),
+          trigger: "blur",
+        },
+      ],
+      code: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.roleCode"),
+          trigger: "blur",
+        },
+      ],
+      dataScope: [
+        {
+          required: true,
+          type: "number",
+          message: t("select") + t("role.dataPermission"),
+          trigger: "change",
+        },
+      ],
+      deptIds: [
+        {
+          required: true,
+          type: "array",
+          message: t("select") + t("tableHeader.deptName"),
+          trigger: "change",
+        },
+      ],
+      status: [
+        {
+          required: true,
+          type: "number",
+          message: t("select") + t("tableHeader.status"),
+          trigger: "change",
+        },
+      ],
+    },
+  },
+}));
 
 // 初始化表单
 const modelValue = ref<Role.Form>({
@@ -254,7 +252,7 @@ watch(
     if (value === CUSTOM_DATA_ACCESS) {
       ensureDeptOptionsLoaded();
     }
-  }
+  },
 );
 
 // 新增、编辑
@@ -306,7 +304,7 @@ const submitForm = (val: Role.Form) =>
     () => {
       drawerFormRef.value?.close();
       handleQuery();
-    }
+    },
   );
 
 // 选中行

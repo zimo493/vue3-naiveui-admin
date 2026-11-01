@@ -320,95 +320,93 @@ const columns = ref<DataTableColumns<Notice.VO>>([
 ]);
 
 // 编辑表单配置
-const editFormConfig = computed(
-  (): DialogForm.Form => ({
-    config: [
-      { name: "title", label: t("tableHeader.title"), span: 12 },
-      {
-        name: "type",
-        label: t("notice.type"),
-        component: "select",
-        dict: "notice_type",
-        span: 12,
-      },
-      {
-        name: "level",
-        label: t("tableHeader.noticeLevel"),
-        component: "select",
-        dict: "notice_level",
-        span: 12,
-      },
-      {
-        name: "targetType",
-        label: t("tableHeader.noticeTarget"),
-        component: "radio",
-        span: 12,
-        props: {
-          options: [
-            { label: t("notice.target.all"), value: 1 },
-            { label: t("notice.target.users"), value: 2 },
-          ],
-        },
-      },
-      {
-        name: "targetUserIds",
-        label: t("notice.target.users"),
-        component: "select",
-        hidden: modelValue.value.targetType === 1,
-        props: {
-          options: userOptions.value,
-          multiple: true,
-        },
-      },
-      {
-        name: "content",
-        label: t("notice.content"),
-        component: () => (
-          <WangEditor
-            modelValue={modelValue.value.content}
-            onUpdate:modelValue={(val: string) => (modelValue.value.content = val)}
-          />
-        ),
-      },
-    ],
-    props: {
-      rules: {
-        title: [{ required: true, message: t("input") + t("tableHeader.title"), trigger: "blur" }],
-        type: [
-          {
-            required: true,
-            type: "number",
-            message: t("select") + t("notice.type"),
-            trigger: "change",
-          },
-        ],
-        targetUserIds: [
-          {
-            required: true,
-            type: "array",
-            message: t("select") + t("notice.target.users"),
-            trigger: "change",
-          },
-        ],
-        content: [
-          {
-            required: true,
-            message: t("input") + t("notice.content"),
-            trigger: "blur",
-            validator: (_rule: FormItemRule, value: string) =>
-              new Promise((resolve, reject) => {
-                if (!value.replace(/<[^>]+>/g, "").trim()) {
-                  reject(new Error(t("input") + t("notice.content")));
-                } else {
-                  resolve();
-                }
-              }),
-          },
+const editFormConfig = computed((): DialogForm.Form => ({
+  config: [
+    { name: "title", label: t("tableHeader.title"), span: 12 },
+    {
+      name: "type",
+      label: t("notice.type"),
+      component: "select",
+      dict: "notice_type",
+      span: 12,
+    },
+    {
+      name: "level",
+      label: t("tableHeader.noticeLevel"),
+      component: "select",
+      dict: "notice_level",
+      span: 12,
+    },
+    {
+      name: "targetType",
+      label: t("tableHeader.noticeTarget"),
+      component: "radio",
+      span: 12,
+      props: {
+        options: [
+          { label: t("notice.target.all"), value: 1 },
+          { label: t("notice.target.users"), value: 2 },
         ],
       },
     },
-  })
-);
+    {
+      name: "targetUserIds",
+      label: t("notice.target.users"),
+      component: "select",
+      hidden: modelValue.value.targetType === 1,
+      props: {
+        options: userOptions.value,
+        multiple: true,
+      },
+    },
+    {
+      name: "content",
+      label: t("notice.content"),
+      component: () => (
+        <WangEditor
+          modelValue={modelValue.value.content}
+          onUpdate:modelValue={(val: string) => (modelValue.value.content = val)}
+        />
+      ),
+    },
+  ],
+  props: {
+    rules: {
+      title: [{ required: true, message: t("input") + t("tableHeader.title"), trigger: "blur" }],
+      type: [
+        {
+          required: true,
+          type: "number",
+          message: t("select") + t("notice.type"),
+          trigger: "change",
+        },
+      ],
+      targetUserIds: [
+        {
+          required: true,
+          type: "array",
+          message: t("select") + t("notice.target.users"),
+          trigger: "change",
+        },
+      ],
+      content: [
+        {
+          required: true,
+          message: t("input") + t("notice.content"),
+          trigger: "blur",
+          validator: (_rule: FormItemRule, value: string) =>
+            new Promise((resolve, reject) => {
+              if (!value.replace(/<[^>]+>/g, "").trim()) {
+                reject(new Error(t("input") + t("notice.content")));
+              } else {
+                resolve();
+              }
+            }),
+        },
+      ],
+    },
+  },
+}));
 
 const modelValue = ref<Notice.Form>({
   level: "L", // 默认优先级为低
@@ -439,7 +437,7 @@ const submitForm = (val: Notice.Form) =>
     () => {
       dialogFormRef.value?.close();
       handleQuery();
-    }
+    },
   );
 
 // 查看详情

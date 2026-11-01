@@ -46,7 +46,7 @@ export default defineComponent({
         async () => {
           userProfileFormRef.value?.close();
           emit("success");
-        }
+        },
       );
 
     return () => (

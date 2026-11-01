@@ -98,12 +98,12 @@ const columns = computed<DataTableColumns<MemberItem>>(() => [
         h(
           NButton,
           { type: "primary", text: true, onClick: () => handleEdit(row) },
-          { default: () => t("routeNavigate.edit") }
+          { default: () => t("routeNavigate.edit") },
         ),
         h(
           NButton,
           { type: "warning", text: true, onClick: () => handleDialog(row) },
-          { default: () => t("routeNavigate.view") }
+          { default: () => t("routeNavigate.view") },
         ),
       ]),
   },

@@ -85,7 +85,7 @@ const showFormConfig = computed(() =>
   (props.formConfig || props.form?.config || []).map((item) => ({
     ...item,
     span: item.span ?? 24,
-  }))
+  })),
 );
 
 /**

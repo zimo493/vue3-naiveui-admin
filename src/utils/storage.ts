@@ -22,7 +22,7 @@ const createLocalStorage = <T extends Local>() => {
   const set = <K extends keyof T & string>(
     key: K,
     value: T[K],
-    expire: number = DEFAULT_EXPIRE
+    expire: number = DEFAULT_EXPIRE,
   ) => {
     const data: StorageData<T[K]> = {
       value,

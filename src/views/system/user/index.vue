@@ -343,89 +343,87 @@ const columns = ref<DataTableColumns<User.VO>>([
 ]);
 
 // 抽屉表单Props
-const editFormConfig = computed(
-  (): DialogForm.Form => ({
-    // 表单项配置
-    config: [
-      { name: "username", label: t("tableHeader.username") },
-      { name: "nickname", label: t("tableHeader.nickname") },
-      {
-        name: "deptId",
-        label: t("tableHeader.dept"),
-        component: "tree-select",
-        props: {
-          options: deptOptions.value,
-          keyField: "value",
-          labelField: "label",
-          indent: 12,
-        },
-      },
-      { name: "gender", label: t("tableHeader.sex"), component: "select", dict: "gender" },
-      {
-        name: "roleIds",
-        label: t("tableHeader.role"),
-        component: "select",
-        props: { multiple: true, options: roleOptions.value },
-      },
-      { name: "mobile", label: t("tableHeader.phone") },
-      { name: "email", label: t("tableHeader.email") },
-      {
-        name: "status",
-        label: t("tableHeader.status"),
-        component: "radio",
-        props: { options: statusOptions.value },
-      },
-    ],
-    // NForm属性
-    props: {
-      rules: {
-        username: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.username"),
-            trigger: "blur",
-          },
-        ],
-        nickname: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.nickname"),
-            trigger: "blur",
-          },
-        ],
-        deptId: [
-          {
-            required: true,
-            message: t("select") + t("tableHeader.dept"),
-            trigger: "change",
-          },
-        ],
-        roleIds: [
-          {
-            required: true,
-            type: "array",
-            message: t("select") + t("tableHeader.role"),
-            trigger: "change",
-          },
-        ],
-        email: [
-          {
-            pattern: /\w[-\w.+]*@([A-Za-z0-9][-A-Za-z0-9]+\.)+[A-Za-z]{2,14}/,
-            message: t("rules.email"),
-            trigger: "blur",
-          },
-        ],
-        mobile: [
-          {
-            pattern: /^1[3-9]\d{9}$/,
-            message: t("rules.phone"),
-            trigger: "blur",
-          },
-        ],
+const editFormConfig = computed((): DialogForm.Form => ({
+  // 表单项配置
+  config: [
+    { name: "username", label: t("tableHeader.username") },
+    { name: "nickname", label: t("tableHeader.nickname") },
+    {
+      name: "deptId",
+      label: t("tableHeader.dept"),
+      component: "tree-select",
+      props: {
+        options: deptOptions.value,
+        keyField: "value",
+        labelField: "label",
+        indent: 12,
       },
     },
-  })
-);
+    { name: "gender", label: t("tableHeader.sex"), component: "select", dict: "gender" },
+    {
+      name: "roleIds",
+      label: t("tableHeader.role"),
+      component: "select",
+      props: { multiple: true, options: roleOptions.value },
+    },
+    { name: "mobile", label: t("tableHeader.phone") },
+    { name: "email", label: t("tableHeader.email") },
+    {
+      name: "status",
+      label: t("tableHeader.status"),
+      component: "radio",
+      props: { options: statusOptions.value },
+    },
+  ],
+  // NForm属性
+  props: {
+    rules: {
+      username: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.username"),
+          trigger: "blur",
+        },
+      ],
+      nickname: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.nickname"),
+          trigger: "blur",
+        },
+      ],
+      deptId: [
+        {
+          required: true,
+          message: t("select") + t("tableHeader.dept"),
+          trigger: "change",
+        },
+      ],
+      roleIds: [
+        {
+          required: true,
+          type: "array",
+          message: t("select") + t("tableHeader.role"),
+          trigger: "change",
+        },
+      ],
+      email: [
+        {
+          pattern: /\w[-\w.+]*@([A-Za-z0-9][-A-Za-z0-9]+\.)+[A-Za-z]{2,14}/,
+          message: t("rules.email"),
+          trigger: "blur",
+        },
+      ],
+      mobile: [
+        {
+          pattern: /^1[3-9]\d{9}$/,
+          message: t("rules.phone"),
+          trigger: "blur",
+        },
+      ],
+    },
+  },
+}));
 
 // 初始化表单
 const modelValue = ref<User.Form>({
@@ -457,7 +455,7 @@ const submitForm = (val: User.Form) =>
     () => {
       drawerFormRef.value?.close();
       handleQuery();
-    }
+    },
   );
 
 // 重置密码
@@ -572,7 +570,7 @@ const handleExport = () => {
     .then((response) => {
       window.$message.loading(t("common.downloading"));
       const fileName = decodeURI(
-        response.headers["content-disposition"].split(";")[1].split("=")[1]
+        response.headers["content-disposition"].split(";")[1].split("=")[1],
       );
 
       exportFile(response.data, MIMETYPE.xlsx, fileName);

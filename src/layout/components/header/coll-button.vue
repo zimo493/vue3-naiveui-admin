@@ -5,7 +5,7 @@ const t = useI18n().t;
 
 const appStore = useAppStoreHook();
 const icon = computed(() =>
-  appStore.collapsed ? "icon-park-solid:menu-fold-one" : "icon-park-solid:menu-unfold-one"
+  appStore.collapsed ? "icon-park-solid:menu-fold-one" : "icon-park-solid:menu-unfold-one",
 );
 </script>
 

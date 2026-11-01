@@ -245,7 +245,7 @@ const generateLabel = (
   name: string,
   title = "???",
   params?: Recordable,
-  hasChildren?: boolean
+  hasChildren?: boolean,
 ) => {
   // 外链：新标签页打开
   if (isHttpUrl(fullPath)) {
@@ -261,7 +261,7 @@ const generateLabel = (
   // 叶子节点：RouterLink 跳转
   return () =>
     renderEllipsis(
-      h(RouterLink, { to: { path: fullPath, query: params } }, () => $t(`route.${name}`, title))
+      h(RouterLink, { to: { path: fullPath, query: params } }, () => $t(`route.${name}`, title)),
     );
 };
 

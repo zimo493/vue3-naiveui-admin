@@ -159,7 +159,7 @@ const value = computed({
 
 watch(
   () => value.value,
-  () => assign()
+  () => assign(),
 );
 onMounted(() => assign());
 
@@ -217,27 +217,27 @@ watch(
     } else {
       value.value = "*";
     }
-  }
+  },
 );
 
 // 计算两个周期值
 const cycleTotal = computed(
-  () => checkNumber(cycle01.value, 1, 7) + "-" + checkNumber(cycle02.value, 1, 7)
+  () => checkNumber(cycle01.value, 1, 7) + "-" + checkNumber(cycle02.value, 1, 7),
 );
 
 watch(
   () => cycleTotal.value,
-  (v) => (value.value = v)
+  (v) => (value.value = v),
 );
 
 // 计算平均用到的值
 const averageTotal = computed(
-  () => checkNumber(average02.value, 1, 7) + "#" + checkNumber(average01.value, 1, 4)
+  () => checkNumber(average02.value, 1, 7) + "#" + checkNumber(average01.value, 1, 4),
 );
 
 watch(
   () => averageTotal.value,
-  (v) => (value.value = v)
+  (v) => (value.value = v),
 );
 
 // 最近的工作日（格式）
@@ -245,7 +245,7 @@ const weekdayCheck = computed(() => checkNumber(weekday.value, 1, 7) + "L");
 
 watch(
   () => weekdayCheck.value,
-  (v) => (value.value = v)
+  (v) => (value.value = v),
 );
 
 // 计算勾选的checkbox值合集
@@ -257,6 +257,6 @@ const checkboxString = computed(() => {
 
 watch(
   () => checkboxString.value,
-  (v) => (value.value = v)
+  (v) => (value.value = v),
 );
 </script>

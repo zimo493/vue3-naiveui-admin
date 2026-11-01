@@ -79,7 +79,7 @@ watch(
   () => {
     menuInstRef.value?.showOption(routeStore.activeMenu as string);
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 const topMenu = ref<MenuOption[]>([]);
@@ -97,7 +97,7 @@ onMounted(() => {
 
   // 当前顶级菜单 key：匹配链中第一个能对应顶级菜单的路径
   const menuKeys = new Set<string>(
-    (routeStore.menus as MenuOption[]).map((item) => String(item.key))
+    (routeStore.menus as MenuOption[]).map((item) => String(item.key)),
   );
   const currentMenuKey =
     pageRoute.matched.map((item) => item.path).find((path) => path && menuKeys.has(path)) ?? "";

@@ -32,7 +32,7 @@ export default defineComponent({
 
     // naive-ui语言包
     const naiveLocale = computed(() =>
-      naiveI18nOptions[appStore.lang] ? naiveI18nOptions[appStore.lang] : naiveI18nOptions.enUS
+      naiveI18nOptions[appStore.lang] ? naiveI18nOptions[appStore.lang] : naiveI18nOptions.enUS,
     );
 
     return (

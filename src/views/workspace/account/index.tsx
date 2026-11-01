@@ -21,7 +21,7 @@ export default defineComponent({
         (data) => {
           userProfile.value = data;
         },
-        null
+        null,
       );
 
     onMounted(() => loadUserProfile());

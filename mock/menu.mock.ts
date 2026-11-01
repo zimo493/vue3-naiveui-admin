@@ -1294,7 +1294,7 @@ function buildOptions(types: string[], nodes = buildTableTree()): Record<string,
  */
 function filterTableTree(
   nodes: Record<string, unknown>[],
-  lower: string
+  lower: string,
 ): Record<string, unknown>[] {
   return nodes.reduce<Record<string, unknown>[]>((acc, node) => {
     const children = filterTableTree((node.children as Record<string, unknown>[]) ?? [], lower);
@@ -1384,7 +1384,7 @@ export default defineMock([
       const params =
         Array.isArray(body.params) && body.params.length
           ? Object.fromEntries(
-              body.params.map((p: { key: string; value: string }) => [p.key, p.value])
+              body.params.map((p: { key: string; value: string }) => [p.key, p.value]),
             )
           : null;
 
@@ -1434,7 +1434,7 @@ export default defineMock([
           params:
             Array.isArray(body.params) && body.params.length
               ? Object.fromEntries(
-                  body.params.map((p: { key: string; value: string }) => [p.key, p.value])
+                  body.params.map((p: { key: string; value: string }) => [p.key, p.value]),
                 )
               : m.params,
         });

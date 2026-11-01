@@ -175,7 +175,7 @@ service.interceptors.request.use(
 
     return config;
   },
-  (error: AxiosError) => Promise.reject(error)
+  (error: AxiosError) => Promise.reject(error),
 );
 
 // #region 响应拦截器
@@ -248,7 +248,7 @@ service.interceptors.response.use(
     window.$message.error(message, { duration: 5000 });
 
     return Promise.reject(new Error(message));
-  }
+  },
 );
 
 /**

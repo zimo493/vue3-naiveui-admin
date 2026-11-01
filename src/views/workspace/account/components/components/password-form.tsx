@@ -65,7 +65,7 @@ export const PasswordForm = (props: PasswordFormProps) => {
                   new Promise((resolve, reject) =>
                     value !== props.form.value.newPassword
                       ? reject(new Error(t("register.passwordNotMatch")))
-                      : resolve()
+                      : resolve(),
                   ),
                 trigger: "blur",
               },

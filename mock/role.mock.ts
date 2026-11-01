@@ -111,7 +111,7 @@ export default defineMock([
       const pageNum = Math.max(1, Number(query?.pageNum) || 1);
       const pageSize = Math.max(1, Number(query?.pageSize) || 10);
       const list = listRoles().filter((item) =>
-        keywords ? item.name.includes(keywords) || item.code.includes(keywords) : true
+        keywords ? item.name.includes(keywords) || item.code.includes(keywords) : true,
       );
 
       return {

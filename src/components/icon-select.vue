@@ -160,7 +160,7 @@ const buildLocalIconLists = (): IconList[] =>
         categories: {},
         icons: names,
       };
-    }
+    },
   );
 
 /**
@@ -278,7 +278,7 @@ const icons = computed(() => {
 const visibleIcons = computed(() =>
   icons.value
     ?.filter((i) => i.includes(searchValue.value))
-    ?.slice((currentPage.value - 1) * pageSize.value, currentPage.value * pageSize.value)
+    ?.slice((currentPage.value - 1) * pageSize.value, currentPage.value * pageSize.value),
 );
 
 const showModal = ref(false);

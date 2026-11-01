@@ -18,7 +18,7 @@ const app: App<Element> = createApp(AppVue);
 Object.values(
   import.meta.glob<{ install: (app: App) => void }>("./modules/*.ts", {
     eager: true,
-  })
+  }),
 ).map((i) => app.use(i));
 
 /** 注册模块 Pinia */

@@ -28,6 +28,6 @@ const options = computed(() =>
     key: item.fullPath,
     label: t(`route.${String(item.name)}`, item.meta?.title ?? ""),
     icon: item.meta?.icon ? renderIcon(item.meta.icon) : renderIcon(defaultIcon),
-  }))
+  })),
 );
 </script>

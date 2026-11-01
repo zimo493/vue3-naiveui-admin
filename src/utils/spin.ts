@@ -12,7 +12,7 @@ const { loading: spin, startLoading: startSpin, endLoading: endSpin } = useLoadi
 const executeAsync = async <T>(
   apiCall: () => Promise<T>,
   onSuccess?: (data: T) => void | Promise<void>,
-  message: string | null = $t("message.operateSuccess")
+  message: string | null = $t("message.operateSuccess"),
 ) => {
   try {
     startSpin();

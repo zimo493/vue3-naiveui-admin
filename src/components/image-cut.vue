@@ -192,7 +192,7 @@ const beforeUpload = (data: { file: UploadFileInfo; fileList: UploadFileInfo[] }
 
     if (!isTypeOk) {
       window.$message.error(
-        t("components.upload.incorrectFormat", { type: fileType.value.join(" / ") })
+        t("components.upload.incorrectFormat", { type: fileType.value.join(" / ") }),
       );
 
       return false;

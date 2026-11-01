@@ -47,7 +47,7 @@ export const setupAppVersion = () => {
         h(
           NButton,
           { strong: true, type: "primary", onClick: () => location.reload() },
-          (): string => $t("app.refreshNow")
+          (): string => $t("app.refreshNow"),
         ),
     });
   };

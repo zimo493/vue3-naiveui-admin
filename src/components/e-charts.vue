@@ -104,7 +104,7 @@ const init = async () => {
     chartInstance.value = markRaw(
       echarts.init(chartRef.value, theme, {
         renderer: "canvas", // 指定渲染模式（canvas性能更好）
-      })
+      }),
     );
   }
 };

@@ -27,7 +27,7 @@ const startCountdown = (countdownRef: Ref<number>, storageKey: keyof Local): voi
 const initCountdown = (
   expireTime: number | undefined | null,
   countdownRef: Ref<number>,
-  startFn: () => void
+  startFn: () => void,
 ): void => {
   if (expireTime) {
     const remainTime = Math.floor((expireTime - Date.now()) / 1000);

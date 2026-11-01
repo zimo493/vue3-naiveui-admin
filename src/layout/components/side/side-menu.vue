@@ -29,12 +29,12 @@ watch(
   () => {
     menuInstRef.value?.showOption(routesStore.activeMenu);
   },
-  { immediate: true }
+  { immediate: true },
 );
 
 // 如果布局为左侧菜单并且菜单栏收起时，切换到顶部菜单模式时需要将collapsed的值设置为false
 const collapsed = computed(() =>
-  appStore.layoutMode === LayoutMode.TOP ? false : appStore.collapsed
+  appStore.layoutMode === LayoutMode.TOP ? false : appStore.collapsed,
 );
 
 // onMounted(() => {

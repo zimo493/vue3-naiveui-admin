@@ -333,154 +333,152 @@ const list = computed<List[]>(() => [
 ]);
 
 const dateRange = ref<[number, number]>();
-const defaultOptions = computed(
-  (): EChartsOption => ({
-    legend: {
-      data: [t("home.chart.pv"), t("home.chart.uv")],
-      textStyle: { color: "#666" },
-      top: "0",
+const defaultOptions = computed((): EChartsOption => ({
+  legend: {
+    data: [t("home.chart.pv"), t("home.chart.uv")],
+    textStyle: { color: "#666" },
+    top: "0",
+  },
+  grid: {
+    left: "20",
+    right: "50",
+    bottom: "10",
+    top: "60",
+    // containLabel: true, // 已过时的方式
+  },
+  tooltip: {
+    trigger: "axis",
+    axisPointer: {
+      type: "cross",
+      lineStyle: { color: "#999" },
     },
-    grid: {
-      left: "20",
-      right: "50",
-      bottom: "10",
-      top: "60",
-      // containLabel: true, // 已过时的方式
+    backgroundColor: "rgba(255,255,255,1)",
+    padding: [5, 10],
+    extraCssText: "box-shadow: 0 0 5px rgba(0,0,0,0.3)",
+  },
+  xAxis: {
+    type: "category",
+    // data: data.dates,
+    boundaryGap: false,
+    splitLine: { show: false },
+    axisTick: { show: false },
+    axisLine: { show: false },
+    axisLabel: {
+      padding: [10, 30, 10, 0],
+      fontSize: 12,
     },
-    tooltip: {
-      trigger: "axis",
-      axisPointer: {
-        type: "cross",
-        lineStyle: { color: "#999" },
-      },
-      backgroundColor: "rgba(255,255,255,1)",
-      padding: [5, 10],
-      extraCssText: "box-shadow: 0 0 5px rgba(0,0,0,0.3)",
-    },
-    xAxis: {
-      type: "category",
-      // data: data.dates,
-      boundaryGap: false,
-      splitLine: { show: false },
-      axisTick: { show: false },
-      axisLine: { show: false },
-      axisLabel: {
-        padding: [10, 30, 10, 0],
-        fontSize: 12,
-      },
-    },
-    yAxis: {
-      type: "value",
-      splitLine: {
-        show: false,
-        lineStyle: {
-          color: "rgba(151,151,151,0.5)",
-          type: "dashed",
-        },
-      },
-      axisTick: { show: false },
-      axisLine: { show: false },
-      axisLabel: {
-        margin: 10,
-        fontSize: 12,
+  },
+  yAxis: {
+    type: "value",
+    splitLine: {
+      show: false,
+      lineStyle: {
+        color: "rgba(151,151,151,0.5)",
+        type: "dashed",
       },
     },
-    series: [
-      {
-        name: t("home.chart.pv"),
-        type: "line",
-        smooth: true,
-        showSymbol: false,
-        symbol: "circle",
-        symbolSize: 6,
-        // data: data.pvList,
+    axisTick: { show: false },
+    axisLine: { show: false },
+    axisLabel: {
+      margin: 10,
+      fontSize: 12,
+    },
+  },
+  series: [
+    {
+      name: t("home.chart.pv"),
+      type: "line",
+      smooth: true,
+      showSymbol: false,
+      symbol: "circle",
+      symbolSize: 6,
+      // data: data.pvList,
+      label: {
+        show: true,
+        position: "top",
+      },
+      lineStyle: {
+        color: "#00b3f4",
+        shadowColor: "rgba(0, 0, 0, .1)",
+        shadowBlur: 0,
+        shadowOffsetY: 2,
+        shadowOffsetX: 2,
+      },
+      itemStyle: {
+        color: "#00b3f4",
+        borderColor: "#fff",
+        borderWidth: 3,
+        shadowColor: "rgba(0, 0, 0, .3)",
+        shadowBlur: 0,
+        shadowOffsetY: 1,
+        shadowOffsetX: 1,
+      },
+      areaStyle: {
+        color: "rgba(64, 158, 255, 0.1)",
+      },
+      markLine: {
+        silent: true,
+        data: [{ type: "average" }],
+        precision: 0,
         label: {
-          show: true,
-          position: "top",
+          position: "end",
+          formatter: "{c}",
+          fontSize: 12,
+          color: "rgba(0,179,244,1)",
         },
         lineStyle: {
-          color: "#00b3f4",
-          shadowColor: "rgba(0, 0, 0, .1)",
-          shadowBlur: 0,
-          shadowOffsetY: 2,
-          shadowOffsetX: 2,
-        },
-        itemStyle: {
-          color: "#00b3f4",
-          borderColor: "#fff",
-          borderWidth: 3,
-          shadowColor: "rgba(0, 0, 0, .3)",
-          shadowBlur: 0,
-          shadowOffsetY: 1,
-          shadowOffsetX: 1,
-        },
-        areaStyle: {
-          color: "rgba(64, 158, 255, 0.1)",
-        },
-        markLine: {
-          silent: true,
-          data: [{ type: "average" }],
-          precision: 0,
-          label: {
-            position: "end",
-            formatter: "{c}",
-            fontSize: 12,
-            color: "rgba(0,179,244,1)",
-          },
-          lineStyle: {
-            color: "rgba(0,179,244,.6)",
-          },
+          color: "rgba(0,179,244,.6)",
         },
       },
-      {
-        name: t("home.chart.uv"),
-        type: "line",
-        smooth: true,
-        showSymbol: false,
-        symbol: "circle",
-        symbolSize: 6,
-        // data: data.uvList,
+    },
+    {
+      name: t("home.chart.uv"),
+      type: "line",
+      smooth: true,
+      showSymbol: false,
+      symbol: "circle",
+      symbolSize: 6,
+      // data: data.uvList,
+      label: {
+        show: true,
+        position: "top",
+      },
+      lineStyle: {
+        color: "#00ca95",
+        shadowColor: "rgba(0, 0, 0, .1)",
+        shadowBlur: 0,
+        shadowOffsetY: 2,
+        shadowOffsetX: 2,
+      },
+      itemStyle: {
+        color: "#00ca95",
+        borderColor: "#fff",
+        borderWidth: 3,
+        shadowColor: "rgba(0, 0, 0, .3)",
+        shadowBlur: 0,
+        shadowOffsetY: 2,
+        shadowOffsetX: 2,
+      },
+      areaStyle: {
+        color: "rgba(103, 194, 58, 0.1)",
+      },
+      markLine: {
+        silent: true,
+        data: [{ type: "average" }],
+        precision: 0,
         label: {
-          show: true,
-          position: "top",
+          position: "end",
+          formatter: "{c}",
+          fontSize: 12,
+          color: "rgba(0,202,149,1)",
         },
         lineStyle: {
-          color: "#00ca95",
-          shadowColor: "rgba(0, 0, 0, .1)",
-          shadowBlur: 0,
-          shadowOffsetY: 2,
-          shadowOffsetX: 2,
-        },
-        itemStyle: {
-          color: "#00ca95",
-          borderColor: "#fff",
-          borderWidth: 3,
-          shadowColor: "rgba(0, 0, 0, .3)",
-          shadowBlur: 0,
-          shadowOffsetY: 2,
-          shadowOffsetX: 2,
-        },
-        areaStyle: {
-          color: "rgba(103, 194, 58, 0.1)",
-        },
-        markLine: {
-          silent: true,
-          data: [{ type: "average" }],
-          precision: 0,
-          label: {
-            position: "end",
-            formatter: "{c}",
-            fontSize: 12,
-            color: "rgba(0,202,149,1)",
-          },
-          lineStyle: {
-            color: "rgba(0,202,149,.6)",
-          },
+          color: "rgba(0,202,149,.6)",
         },
       },
-    ],
-  })
-);
+    },
+  ],
+}));
 
 // 在线用户数量组件相关
 const { onlineUserCount, lastUpdateTime, isConnected } = useOnlineCount();
@@ -506,7 +504,7 @@ const shortcuts = {
 
 // 格式化时间戳
 const formattedTime = computed(() =>
-  lastUpdateTime.value ? formatDateTime(lastUpdateTime.value) : ""
+  lastUpdateTime.value ? formatDateTime(lastUpdateTime.value) : "",
 );
 
 /**

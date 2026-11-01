@@ -158,7 +158,7 @@ const setFileList = (val: PassValue) => {
   }
   if (Array.isArray(val)) {
     fileList.value = val.map((item) =>
-      typeof item === "string" ? setFileItem(item) : setFileItem(item.url, item.name)
+      typeof item === "string" ? setFileItem(item) : setFileItem(item.url, item.name),
     );
   } else if (typeof val === "string") {
     fileList.value = [setFileItem(val)];
@@ -170,7 +170,7 @@ const setFileList = (val: PassValue) => {
 watch(
   () => value,
   (val) => nextTick(() => val && setFileList(val)),
-  { deep: true, immediate: true }
+  { deep: true, immediate: true },
 );
 
 /**

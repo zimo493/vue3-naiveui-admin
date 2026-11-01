@@ -54,7 +54,7 @@ watch(
     nextTick(() => {
       i18nChangeLanguage(v === "enUS" ? "en" : "zh-CN");
     }),
-  { immediate: true }
+  { immediate: true },
 );
 
 /**
@@ -110,7 +110,7 @@ const editorConfig = ref<Partial<IEditorConfig>>({
 
         if (!fileType.value.includes(fileExtension)) {
           window.$message.error(
-            t("components.upload.incorrectFormat", { type: fileType.value.join(" / ") })
+            t("components.upload.incorrectFormat", { type: fileType.value.join(" / ") }),
           );
 
           return false;

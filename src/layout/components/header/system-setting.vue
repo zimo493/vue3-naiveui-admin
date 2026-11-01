@@ -339,7 +339,7 @@ const resetSetting = () =>
   InquiryBox(
     t("system.dialog.content.resetSettings"),
     "warning",
-    t("system.dialog.title.resetSettings")
+    t("system.dialog.title.resetSettings"),
   ).then(() => {
     appStore.resetAllTheme();
     window.$message.success(t("message.resetSuccess"));

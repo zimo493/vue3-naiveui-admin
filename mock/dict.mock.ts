@@ -180,7 +180,7 @@ export default defineMock([
       const pageNum = Math.max(1, Number(query?.pageNum) || 1);
       const pageSize = Math.max(1, Number(query?.pageSize) || 10);
       const list = dictList.filter((item) =>
-        keywords ? item.name.includes(keywords) || item.dictCode.includes(keywords) : true
+        keywords ? item.name.includes(keywords) || item.dictCode.includes(keywords) : true,
       );
 
       return {
@@ -287,7 +287,7 @@ export default defineMock([
       const pageNum = Math.max(1, Number(query?.pageNum) || 1);
       const pageSize = Math.max(1, Number(query?.pageSize) || 10);
       const list = all.filter((item) =>
-        keywords ? item.label.includes(keywords) || item.value.includes(keywords) : true
+        keywords ? item.label.includes(keywords) || item.value.includes(keywords) : true,
       );
 
       return {

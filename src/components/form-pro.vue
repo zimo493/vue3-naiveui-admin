@@ -81,12 +81,10 @@ const defaultFormProps: FormProps = {
 };
 
 // 默认的GridProps
-const defaultGridProps = computed(
-  (): GridProps => ({
-    xGap: isMobile.value ? 0 : 16,
-    yGap: !isMobile.value ? 0 : 16,
-  })
-);
+const defaultGridProps = computed((): GridProps => ({
+  xGap: isMobile.value ? 0 : 16,
+  yGap: !isMobile.value ? 0 : 16,
+}));
 
 /**
  * 表单项通用的Props
@@ -190,7 +188,7 @@ const getBlockMessage = (blockMessage: FormProTypes.FormItemConfig["blockMessage
     return h(
       NText,
       { depth: "3", class: "flex-y-center" },
-      h(NEllipsis, { lineClamp: 1 }, () => blockMessage)
+      h(NEllipsis, { lineClamp: 1 }, () => blockMessage),
     );
   }
 

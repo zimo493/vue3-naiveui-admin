@@ -167,61 +167,59 @@ const columns = ref<DataTableColumns<Dept.VO>>([
   },
 ]);
 
-const editFormConfig = computed(
-  (): DialogForm.Form => ({
-    config: [
-      {
-        name: "parentId",
-        label: t("dept.top"),
-        component: "tree-select",
-        props: { keyField: "value", labelField: "label", options: deptOptions.value },
-      },
-      { name: "name", label: t("tableHeader.deptName") },
-      { name: "code", label: t("tableHeader.deptCode") },
-      {
-        name: "status",
-        label: t("tableHeader.status"),
-        component: "radio",
-        props: { options: statusOptions.value },
-      },
-      { name: "sort", label: t("tableHeader.sort"), component: "number" },
-    ],
-    props: {
-      rules: {
-        name: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.deptName"),
-            trigger: "blur",
-          },
-        ],
-        code: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.deptCode"),
-            trigger: "blur",
-          },
-        ],
-        dataScope: [
-          {
-            required: true,
-            type: "number",
-            message: t("select") + t("role.dataPermission"),
-            trigger: "change",
-          },
-        ],
-        status: [
-          {
-            required: true,
-            type: "number",
-            message: t("select") + t("tableHeader.status"),
-            trigger: "change",
-          },
-        ],
-      },
+const editFormConfig = computed((): DialogForm.Form => ({
+  config: [
+    {
+      name: "parentId",
+      label: t("dept.top"),
+      component: "tree-select",
+      props: { keyField: "value", labelField: "label", options: deptOptions.value },
     },
-  })
-);
+    { name: "name", label: t("tableHeader.deptName") },
+    { name: "code", label: t("tableHeader.deptCode") },
+    {
+      name: "status",
+      label: t("tableHeader.status"),
+      component: "radio",
+      props: { options: statusOptions.value },
+    },
+    { name: "sort", label: t("tableHeader.sort"), component: "number" },
+  ],
+  props: {
+    rules: {
+      name: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.deptName"),
+          trigger: "blur",
+        },
+      ],
+      code: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.deptCode"),
+          trigger: "blur",
+        },
+      ],
+      dataScope: [
+        {
+          required: true,
+          type: "number",
+          message: t("select") + t("role.dataPermission"),
+          trigger: "change",
+        },
+      ],
+      status: [
+        {
+          required: true,
+          type: "number",
+          message: t("select") + t("tableHeader.status"),
+          trigger: "change",
+        },
+      ],
+    },
+  },
+}));
 
 // 初始化表单
 const modelValue = ref<Dept.Form>({
@@ -260,7 +258,7 @@ const submitForm = (val: Dept.Form) =>
     () => {
       drawerFormRef.value?.close();
       handleQuery();
-    }
+    },
   );
 
 // 选中行

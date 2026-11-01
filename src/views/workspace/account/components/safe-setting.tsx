@@ -35,7 +35,7 @@ export default defineComponent({
     const updatePassword = () =>
       passwordChangeFormRef.value?.open(
         t("profile.changePassword.title"),
-        passwordChangeForm.value
+        passwordChangeForm.value,
       );
     /**
      * 提交修改密码
@@ -44,7 +44,7 @@ export default defineComponent({
       executeAsync(
         () => UserAPI.changePassword(val),
         () => passwordChangeFormRef.value?.close(),
-        t("profile.changePassword.success")
+        t("profile.changePassword.success"),
       );
 
     // #region 绑定/修改手机
@@ -70,7 +70,7 @@ export default defineComponent({
           local.set("mobileCodeExpireTime", Date.now() + 60 * 1000);
           startMobileCountdown();
         },
-        t("profile.sendCodeSuccess")
+        t("profile.sendCodeSuccess"),
       );
     /**
      * 提交修改手机
@@ -82,7 +82,7 @@ export default defineComponent({
           mobileUpdateFormRef.value?.close();
           emit("success");
         },
-        t("profile.bindPhoneSuccess")
+        t("profile.bindPhoneSuccess"),
       );
 
     // #region 绑定/修改邮箱
@@ -108,7 +108,7 @@ export default defineComponent({
           local.set("emailCodeExpireTime", Date.now() + 60 * 1000);
           startEmailCountdown();
         },
-        t("profile.sendCodeSuccess")
+        t("profile.sendCodeSuccess"),
       );
 
     /**
@@ -121,7 +121,7 @@ export default defineComponent({
           emailUpdateFormRef.value?.close();
           emit("success");
         },
-        t("profile.bindEmailSuccess")
+        t("profile.bindEmailSuccess"),
       );
 
     // #region 解绑
@@ -156,7 +156,7 @@ export default defineComponent({
         },
         t("profile.unbindSuccess", {
           type: unbindType.value === 1 ? t("tableHeader.phone") : t("tableHeader.email"),
-        })
+        }),
       );
 
     return () => (

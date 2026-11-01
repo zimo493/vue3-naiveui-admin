@@ -75,7 +75,7 @@ function createSseConnection(options: UseSseOptions = {}) {
       connect();
       currentReconnectInterval = Math.min(
         currentReconnectInterval * 2,
-        config.maxReconnectInterval
+        config.maxReconnectInterval,
       );
     }, currentReconnectInterval);
   };
@@ -87,7 +87,7 @@ function createSseConnection(options: UseSseOptions = {}) {
       log(
         connectionState.value === SseConnectionState.CONNECTED
           ? "SSE 已连接，跳过重复连接"
-          : "SSE 正在连接中，跳过重复连接"
+          : "SSE 正在连接中，跳过重复连接",
       );
 
       return;

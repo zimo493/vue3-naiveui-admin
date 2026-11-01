@@ -48,7 +48,7 @@ const debouncedExpressionChange = (fn: () => void, delay = 300): void => {
 
 watch(
   () => value.value,
-  () => debouncedExpressionChange(expressionChange)
+  () => debouncedExpressionChange(expressionChange),
 );
 
 onMounted(() => expressionChange());
@@ -241,7 +241,7 @@ const expressionChange = (): void => {
           // 获取达到条件的日期是星期X
           const thisWeek: number = formatDate(
             new Date(YY + "-" + MM + "-" + thisDD + " 00:00:00"),
-            "week"
+            "week",
           ) as number;
 
           // 当星期日时
@@ -266,7 +266,7 @@ const expressionChange = (): void => {
           // 获取当前日期是属于星期几
           const thisWeek: number = formatDate(
             new Date(YY + "-" + MM + "-" + DD + " 00:00:00"),
-            "week"
+            "week",
           ) as number;
 
           // 校验当前星期是否在星期池（dayRuleSup）中
@@ -287,7 +287,7 @@ const expressionChange = (): void => {
           // 获取每月1号是属于星期几
           const thisWeek: number = formatDate(
             new Date(YY + "-" + MM + "-" + DD + " 00:00:00"),
-            "week"
+            "week",
           ) as number;
 
           if (Array.isArray(dayRuleSup.value) && dayRuleSup.value[1] >= thisWeek) {
@@ -307,7 +307,7 @@ const expressionChange = (): void => {
           // 获取月末最后一天是星期几
           const thisWeek: number = formatDate(
             new Date(YY + "-" + MM + "-" + thisDD + " 00:00:00"),
-            "week"
+            "week",
           ) as number;
 
           // 找到要求中最近的那个星期几

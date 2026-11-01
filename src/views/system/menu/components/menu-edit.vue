@@ -238,7 +238,7 @@ const isExternalLink = computed(
   () =>
     modelValue.value.type === MenuTypeEnum.MENU &&
     !!modelValue.value.routePath &&
-    /^https?:\/\//.test(modelValue.value.routePath)
+    /^https?:\/\//.test(modelValue.value.routePath),
 );
 
 defineOptions({ name: "MenuEdit" });
@@ -427,7 +427,7 @@ const handleSubmit = async () => {
     () => {
       emit("success");
       cancel();
-    }
+    },
   );
 };
 

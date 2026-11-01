@@ -137,7 +137,7 @@ const value = computed({
 
 watch(
   () => value.value,
-  () => assign()
+  () => assign(),
 );
 onMounted(() => assign());
 
@@ -199,7 +199,7 @@ watch(
     } else {
       value.value = "*";
     }
-  }
+  },
 );
 
 // 计算两个周期值
@@ -212,7 +212,7 @@ const cycleTotal = computed(() => {
 
 watch(
   () => cycleTotal.value,
-  (v) => (value.value = v)
+  (v) => (value.value = v),
 );
 
 // 计算平均用到的值
@@ -225,7 +225,7 @@ const averageTotal = computed(() => {
 
 watch(
   () => averageTotal.value,
-  (v) => (value.value = v)
+  (v) => (value.value = v),
 );
 
 // 计算工作日格式
@@ -249,6 +249,6 @@ const checkboxString = computed(() => {
 
 watch(
   () => checkboxString.value,
-  (v) => (value.value = v)
+  (v) => (value.value = v),
 );
 </script>

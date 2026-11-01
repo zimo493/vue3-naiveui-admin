@@ -192,83 +192,81 @@ const columns = ref<DataTableColumns<DictData.VO>>([
 ]);
 
 // 修改表单配置
-const editFormConfig = computed(
-  (): DialogForm.Form => ({
-    config: [
-      { name: "label", label: t("tableHeader.dictLabel") },
-      { name: "value", label: t("tableHeader.dictValue") },
-      { name: "sort", label: t("tableHeader.sort"), component: "number" },
-      {
-        name: "tagType",
-        label: t("dict.tag.type"),
-        component: "select",
-        props: {
-          options: [
-            { label: t("dict.tag.default"), value: "default" },
-            { label: t("dict.tag.primary"), value: "primary" },
-            { label: t("dict.tag.success"), value: "success" },
-            { label: t("dict.tag.info"), value: "info" },
-            { label: t("dict.tag.warning"), value: "warning" },
-            { label: t("dict.tag.error"), value: "error" },
-          ],
-          /**
-           * 自定义渲染
-           */
-          renderLabel: ({ label, value }: SelectOption) => {
-            const currentLabel = modelValue.value?.label ?? t("tableHeader.dictLabel");
+const editFormConfig = computed((): DialogForm.Form => ({
+  config: [
+    { name: "label", label: t("tableHeader.dictLabel") },
+    { name: "value", label: t("tableHeader.dictValue") },
+    { name: "sort", label: t("tableHeader.sort"), component: "number" },
+    {
+      name: "tagType",
+      label: t("dict.tag.type"),
+      component: "select",
+      props: {
+        options: [
+          { label: t("dict.tag.default"), value: "default" },
+          { label: t("dict.tag.primary"), value: "primary" },
+          { label: t("dict.tag.success"), value: "success" },
+          { label: t("dict.tag.info"), value: "info" },
+          { label: t("dict.tag.warning"), value: "warning" },
+          { label: t("dict.tag.error"), value: "error" },
+        ],
+        /**
+         * 自定义渲染
+         */
+        renderLabel: ({ label, value }: SelectOption) => {
+          const currentLabel = modelValue.value?.label ?? t("tableHeader.dictLabel");
 
-            return (
-              <NFlex align="center">
-                {value ? (
-                  <>
-                    <NText type={value}>{`${label} (${value})`}</NText>
-                    <NTag type={value} bordered={false} size="small">
-                      {currentLabel}
-                    </NTag>
-                  </>
-                ) : (
-                  <NText>{currentLabel}</NText>
-                )}
-              </NFlex>
-            );
-          },
+          return (
+            <NFlex align="center">
+              {value ? (
+                <>
+                  <NText type={value}>{`${label} (${value})`}</NText>
+                  <NTag type={value} bordered={false} size="small">
+                    {currentLabel}
+                  </NTag>
+                </>
+              ) : (
+                <NText>{currentLabel}</NText>
+              )}
+            </NFlex>
+          );
         },
       },
-      {
-        name: "status",
-        label: t("tableHeader.status"),
-        component: "radio",
-        props: { options: statusOptions.value },
-      },
-    ],
-    props: {
-      rules: {
-        label: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.dictLabel"),
-            trigger: "blur",
-          },
-        ],
-        value: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.dictValue"),
-            trigger: "blur",
-          },
-        ],
-        status: [
-          {
-            required: true,
-            type: "number",
-            message: t("select") + t("tableHeader.status"),
-            trigger: "change",
-          },
-        ],
-      },
     },
-  })
-);
+    {
+      name: "status",
+      label: t("tableHeader.status"),
+      component: "radio",
+      props: { options: statusOptions.value },
+    },
+  ],
+  props: {
+    rules: {
+      label: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.dictLabel"),
+          trigger: "blur",
+        },
+      ],
+      value: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.dictValue"),
+          trigger: "blur",
+        },
+      ],
+      status: [
+        {
+          required: true,
+          type: "number",
+          message: t("select") + t("tableHeader.status"),
+          trigger: "change",
+        },
+      ],
+    },
+  },
+}));
 
 // 初始化表单
 const modelValue = ref<DictData.Form>({
@@ -315,7 +313,7 @@ const submitForm = async (val: DictData.Form) => {
     () => {
       drawerFormRef.value?.close();
       handleQuery();
-    }
+    },
   );
 };
 

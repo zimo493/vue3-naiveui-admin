@@ -226,7 +226,7 @@ const handleLoginSubmit = async () => {
           password: typeof pwd === "string" ? pwd : "",
           rememberMe: model.value.rememberMe,
         },
-        60 * 60 * 24 * 10
+        60 * 60 * 24 * 10,
       );
     } else {
       // 否则移除

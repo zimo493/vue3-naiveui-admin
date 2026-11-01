@@ -39,6 +39,6 @@ watch(
   () => route.path,
   () => {
     showDrawer.value = false;
-  }
+  },
 );
 </script>

@@ -180,47 +180,45 @@ const columns = ref<DataTableColumns<DictType.VO>>([
   },
 ]);
 
-const editFormConfig = computed(
-  (): DialogForm.Form => ({
-    config: [
-      { name: "name", label: t("tableHeader.dictName") },
-      { name: "dictCode", label: t("tableHeader.dictCode") },
-      {
-        name: "status",
-        label: t("tableHeader.status"),
-        component: "radio",
-        props: { options: statusOptions.value },
-      },
-      { name: "remark", label: t("tableHeader.remark"), component: "textarea" },
-    ],
-    props: {
-      rules: {
-        name: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.dictName"),
-            trigger: "blur",
-          },
-        ],
-        dictCode: [
-          {
-            required: true,
-            message: t("input") + t("tableHeader.dictCode"),
-            trigger: "blur",
-          },
-        ],
-        status: [
-          {
-            required: true,
-            type: "number",
-            message: t("select") + t("tableHeader.status"),
-            trigger: "change",
-          },
-        ],
-      },
+const editFormConfig = computed((): DialogForm.Form => ({
+  config: [
+    { name: "name", label: t("tableHeader.dictName") },
+    { name: "dictCode", label: t("tableHeader.dictCode") },
+    {
+      name: "status",
+      label: t("tableHeader.status"),
+      component: "radio",
+      props: { options: statusOptions.value },
     },
-  })
-);
+    { name: "remark", label: t("tableHeader.remark"), component: "textarea" },
+  ],
+  props: {
+    rules: {
+      name: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.dictName"),
+          trigger: "blur",
+        },
+      ],
+      dictCode: [
+        {
+          required: true,
+          message: t("input") + t("tableHeader.dictCode"),
+          trigger: "blur",
+        },
+      ],
+      status: [
+        {
+          required: true,
+          type: "number",
+          message: t("select") + t("tableHeader.status"),
+          trigger: "change",
+        },
+      ],
+    },
+  },
+}));
 
 // 初始化表单
 const modelValue = ref<DictType.Form>({
@@ -254,7 +252,7 @@ const submitForm = (val: DictType.Form) =>
     () => {
       drawerFormRef.value?.close();
       handleQuery();
-    }
+    },
   );
 
 // 选中行

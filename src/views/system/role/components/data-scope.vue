@@ -135,7 +135,7 @@ const handleAssignPermSubmit = () =>
     () => {
       handleClose();
       emit("success");
-    }
+    },
   );
 
 /**

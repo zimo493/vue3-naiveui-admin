@@ -207,7 +207,7 @@ export const useRouteStore = defineStore("route-store", {
         constantRoutes.flatMap((route) => [
           route.name,
           ...(route.children?.map((c) => c.name) ?? []),
-        ])
+        ]),
       );
 
       // 移除所有不在白名单中的路由

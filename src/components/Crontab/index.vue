@@ -163,17 +163,15 @@ const getValue = () => {
 
 const crontabValue = ref<CrontabValue>(getValue());
 
-const map = computed(
-  (): CrontabValue => ({
-    second: t("crontab.second"),
-    min: t("crontab.min"),
-    hour: t("crontab.hour"),
-    day: t("crontab.day"),
-    month: t("crontab.month"),
-    week: t("crontab.week"),
-    year: t("crontab.year"),
-  })
-);
+const map = computed((): CrontabValue => ({
+  second: t("crontab.second"),
+  min: t("crontab.min"),
+  hour: t("crontab.hour"),
+  day: t("crontab.day"),
+  month: t("crontab.month"),
+  week: t("crontab.week"),
+  year: t("crontab.year"),
+}));
 
 watch(
   () => crontabValue.value.day,
@@ -181,7 +179,7 @@ watch(
     if (v !== "?") {
       crontabValue.value.week = "?";
     }
-  }
+  },
 );
 
 watch(
@@ -190,7 +188,7 @@ watch(
     if (v !== "?") {
       crontabValue.value.day = "?";
     }
-  }
+  },
 );
 
 const crontabValueString = computed(() => {
