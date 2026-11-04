@@ -1,7 +1,7 @@
 {
   "name": "vue3-naiveui-admin",
   "private": true,
-  "version": "2.3.0",
+  "version": "2.3.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -55,24 +55,24 @@
     "@vueuse/core": "^14.2.1",
     "@wangeditor-next/editor": "^5.6.56",
     "@wangeditor-next/editor-for-vue": "^5.1.14",
-    "axios": "^1.14.0",
-    "colord": "^2.9.3",
-    "echarts": "^6.0.0",
+    "axios": "^1.20.0",
+    "colord": "^2.9.4",
+    "echarts": "^6.1.0",
     "highlight.js": "^11.11.1",
     "jsencrypt": "^3.5.4",
     "pinia": "^3.0.4",
     "pinia-plugin-persistedstate": "^4.7.1",
-    "qs": "^6.15.0",
+    "qs": "^6.16.1",
     "radash": "^12.1.1",
-    "vue": "^3.5.32",
+    "vue": "^3.5.42",
     "vue-cropper": "^1.1.4",
-    "vue-i18n": "^11.3.0",
+    "vue-i18n": "^11.4.14",
     "vue-router": "^5.0.4"
   },
   "devDependencies": {
-    "@commitlint/cli": "^20.5.0",
-    "@commitlint/config-conventional": "^20.5.0",
-    "@commitlint/types": "^20.5.0",
+    "@commitlint/cli": "^21.2.1",
+    "@commitlint/config-conventional": "^21.2.0",
+    "@commitlint/types": "^21.2.0",
     "@eslint/js": "^10.0.1",
     "@iconify-json/icon-park-outline": "^1.2.4",
     "@iconify/vue": "^5.0.0",
@@ -84,7 +84,7 @@
     "@vue/eslint-config-prettier": "^10.2.0",
     "@vue/tsconfig": "^0.9.1",
     "commitizen": "^4.3.1",
-    "cz-git": "^1.12.0",
+    "cz-git": "^1.13.2",
     "eslint": "^10.14.0",
     "eslint-plugin-vue": "^10.12.0",
     "globals": "^17.13.0",
@@ -92,7 +92,7 @@
     "jiti": "^2.7.0",
     "lint-staged": "^17.6.0",
     "naive-ui": "^2.44.1",
-    "postcss": "^8.5.8",
+    "postcss": "^8.5.10",
     "postcss-html": "^2.0.0",
     "postcss-scss": "^4.0.9",
     "prettier": "^3.9.10",
@@ -111,12 +111,26 @@
     "unplugin-auto-import": "^21.0.0",
     "unplugin-icons": "^23.0.1",
     "unplugin-vue-components": "^32.0.0",
-    "vite": "^8.0.3",
+    "vite": "^8.3.3",
     "vite-plugin-mock-dev-server": "^2.4.2",
     "vite-plugin-svg-icons": "^2.0.1",
     "vue-tsc": "3.3.11"
   },
   "engines": {
     "node": "^22.22.1 || >=24.0.0"
-  }
+  },
+  "pnpm": {
+    "overrides": {
+      "follow-redirects": "^1.16.2",
+      "nanoid@3": "^3.3.12",
+      "nanoid@5": "^5.1.16",
+      "immutable": "^5.1.8",
+      "source-map-js": "^1.2.2",
+      "postcss": "^8.5.10"
+    },
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "packageManager": "pnpm@10.34.5"
 }
