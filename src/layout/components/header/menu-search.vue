@@ -165,7 +165,9 @@ const handleInputChange = () => {
   selectedIndex.value = 0;
 };
 
-// 选择菜单选项
+/**
+ * 选择菜单选项
+ */
 function handleSelect(value: RouteRecordRaw) {
   // 添加到搜索历史（在关闭模态框前添加）
   if (searchValue.value.trim()) {
@@ -195,7 +197,9 @@ watchEffect(() => {
 
 const scrollbarRef = useTemplateRef("scrollbar");
 
-// 上箭头操作
+/**
+ * 上箭头操作
+ */
 function handleArrowup() {
   if (selectedIndex.value === 0) selectedIndex.value = options.value.length - 1;
   else selectedIndex.value--;
@@ -203,7 +207,9 @@ function handleArrowup() {
   handleScroll(selectedIndex.value);
 }
 
-// 下箭头操作
+/**
+ * 下箭头操作
+ */
 function handleArrowdown() {
   if (selectedIndex.value === options.value.length - 1) selectedIndex.value = 0;
   else selectedIndex.value++;
@@ -225,14 +231,18 @@ function handleScroll(currentIndex: number) {
     top: distance,
   });
 }
-// 回车键操作
+/**
+ * 回车键操作
+ */
 function handleEnter() {
   const target = options.value[selectedIndex.value];
 
   if (target) handleSelect(target);
 }
 
-// 鼠标移入操作
+/**
+ * 鼠标移入操作
+ */
 function handleMouseEnter(index: number) {
   if (keyboardFlag.value) return;
 

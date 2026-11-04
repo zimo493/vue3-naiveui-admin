@@ -24,18 +24,18 @@ const REPEAT_INTERVAL_MS = 1000;
 const MAX_BODY_SIZE = 5 * 1024 * 1024;
 
 /**
- * 生成请求唯一键，格式为 `METHOD::url`。
- * 用于在 Map 中区分不同接口的提交记录。
+ * 生成请求唯一键，格式为 `METHOD::url`
+ * 用于在 Map 中区分不同接口的提交记录
  */
 function buildRequestKey(config: InternalAxiosRequestConfig): string {
   return `${config.method?.toUpperCase()}::${config.url}`;
 }
 
 /**
- * 检测当前请求是否为重复提交。
+ * 检测当前请求是否为重复提交
  *
- * 与上一次同 key 请求对比：url、请求体、时间间隔三者同时满足时视为重复，直接 throw 中断请求。
- * 否则将本次请求记录写入 Map，供下次对比使用。
+ * 与上一次同 key 请求对比：url、请求体、时间间隔三者同时满足时视为重复，直接 throw 中断请求
+ * 否则将本次请求记录写入 Map，供下次对比使用
  */
 function checkRepeatSubmit(config: InternalAxiosRequestConfig): void {
   const key = buildRequestKey(config);
@@ -61,8 +61,8 @@ function checkRepeatSubmit(config: InternalAxiosRequestConfig): void {
 }
 
 /**
- * 响应完成（无论成功或失败）后，从 Map 中移除对应请求记录。
- * 确保同一接口在前次请求结束后可以重新正常提交。
+ * 响应完成（无论成功或失败）后，从 Map 中移除对应请求记录
+ * 确保同一接口在前次请求结束后可以重新正常提交
  */
 function clearRepeatSubmit(config: InternalAxiosRequestConfig): void {
   pendingRequests.delete(buildRequestKey(config));
@@ -71,18 +71,18 @@ function clearRepeatSubmit(config: InternalAxiosRequestConfig): void {
 // #region Token 刷新单飞
 
 /**
- * 全局唯一的 token 刷新 Promise。
+ * 全局唯一的 token 刷新 Promise
  *
  * 当多个请求同时收到 401 时，只有第一个会真正发起刷新请求，
- * 其余请求共享同一个 Promise 排队等待结果，避免并发触发多次刷新。
- * 刷新完成（无论成功失败）后重置为 null，供下次使用。
+ * 其余请求共享同一个 Promise 排队等待结果，避免并发触发多次刷新
+ * 刷新完成（无论成功失败）后重置为 null，供下次使用
  */
 let refreshPromise: Promise<void> | null = null;
 
 /**
- * 确保 token 刷新只执行一次（singleflight 模式）。
+ * 确保 token 刷新只执行一次（singleflight 模式）
  *
- * 若刷新已在进行中，直接返回现有 Promise；否则发起新的刷新并缓存 Promise。
+ * 若刷新已在进行中，直接返回现有 Promise；否则发起新的刷新并缓存 Promise
  */
 async function ensureTokenRefreshed(): Promise<void> {
   if (!refreshPromise) {
@@ -99,17 +99,17 @@ async function ensureTokenRefreshed(): Promise<void> {
 // #region 会话过期
 
 /**
- * 全局唯一的会话过期处理 Promise。
+ * 全局唯一的会话过期处理 Promise
  *
- * 防止多个请求同时触发会话过期时，弹出多个确认框或重复跳转登录页。
- * 处理完成后重置为 null，以应对用户重新登录后再次过期的场景。
+ * 防止多个请求同时触发会话过期时，弹出多个确认框或重复跳转登录页
+ * 处理完成后重置为 null，以应对用户重新登录后再次过期的场景
  */
 let sessionExpiredPromise: Promise<void> | null = null;
 
 /**
- * 处理会话过期：弹出提示 → 清空鉴权状态 → 跳转登录页。
+ * 处理会话过期：弹出提示 → 清空鉴权状态 → 跳转登录页
  *
- * 并发调用时共享同一个 Promise，确保流程只执行一次。
+ * 并发调用时共享同一个 Promise，确保流程只执行一次
  */
 async function handleSessionExpired(): Promise<void> {
   if (sessionExpiredPromise) return sessionExpiredPromise;
@@ -132,9 +132,9 @@ async function handleSessionExpired(): Promise<void> {
 // #region 权限不足
 
 /**
- * 处理权限不足（403）：重新加载权限快照以同步最新权限，并向用户展示错误提示。
+ * 处理权限不足（403）：重新加载权限快照以同步最新权限，并向用户展示错误提示
  *
- * 权限快照刷新完成后仍 reject，由业务层决定是否做进一步处理（如页面跳转）。
+ * 权限快照刷新完成后仍 reject，由业务层决定是否做进一步处理（如页面跳转）
  */
 async function handlePermissionDenied(msg?: string): Promise<never> {
   await useRouteStoreHook().reloadPermissionSnapshotOnce();
@@ -252,9 +252,9 @@ service.interceptors.response.use(
 );
 
 /**
- * 将 axios 网络层原始错误信息映射为用户友好的提示文案。
+ * 将 axios 网络层原始错误信息映射为用户友好的提示文案
  *
- * 覆盖三类常见场景：断网、请求超时、HTTP 状态码异常。
+ * 覆盖三类常见场景：断网、请求超时、HTTP 状态码异常
  */
 function normalizeNetworkError(message: string): string {
   if (message === "Network Error") return $t("common.backendError");
@@ -274,11 +274,11 @@ function normalizeNetworkError(message: string): string {
 type RetryableConfig = InternalAxiosRequestConfig & { __retry?: boolean };
 
 /**
- * access token 过期后，自动刷新 token 并重试原请求（单飞 + 最多重试一次）。
+ * access token 过期后，自动刷新 token 并重试原请求（单飞 + 最多重试一次）
  *
- * - `__retry` 标记用于防止重试请求再次触发刷新，形成无限循环。
- * - 刷新通过 `ensureTokenRefreshed` 实现单飞，多个并发的 401 只触发一次刷新。
- * - 刷新失败或重试后仍报错，均视为会话彻底失效，触发登出流程。
+ * - `__retry` 标记用于防止重试请求再次触发刷新，形成无限循环
+ * - 刷新通过 `ensureTokenRefreshed` 实现单飞，多个并发的 401 只触发一次刷新
+ * - 刷新失败或重试后仍报错，均视为会话彻底失效，触发登出流程
  */
 async function retryWithRefresh(config: InternalAxiosRequestConfig): Promise<unknown> {
   const retryConfig = config as RetryableConfig;
@@ -309,9 +309,9 @@ async function retryWithRefresh(config: InternalAxiosRequestConfig): Promise<unk
 export default service;
 
 /**
- * 语义化请求方法，统一封装 axios 的 get / post / put / del / patch。
+ * 语义化请求方法，统一封装 axios 的 get / post / put / del / patch
  *
- * 泛型 `T` 对应后端响应 `data` 字段的类型（响应拦截器已将 `data` 直接返回）。
+ * 泛型 `T` 对应后端响应 `data` 字段的类型（响应拦截器已将 `data` 直接返回）
  */
 export const request = {
   get: <T = null>(url: string, params?: unknown): Promise<T> => service.get(url, { params }),

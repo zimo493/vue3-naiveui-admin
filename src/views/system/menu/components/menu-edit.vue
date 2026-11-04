@@ -395,7 +395,9 @@ const type = computed(() => {
   }[modelValue.value.type as string];
 });
 
-// 菜单类型切换
+/**
+ * 菜单类型切换
+ */
 function handleMenuTypeChange() {
   // 如果菜单类型改变
   if (modelValue.value.type !== initialMenuFormData.value.type) {

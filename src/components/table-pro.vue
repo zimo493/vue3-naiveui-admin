@@ -284,7 +284,9 @@ const handleQuery = async () => {
   emit("query", modelValue.value);
 };
 
-// 重置按钮触发
+/**
+ * 重置按钮触发
+ */
 function resetQuery() {
   ruleFormRef.value?.reset();
   emit("reset", modelValue.value);

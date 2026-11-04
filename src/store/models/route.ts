@@ -7,8 +7,8 @@ import constantRoutes from "@/router/modules/routes";
 import { $t, isHttpUrl, joinPaths, processMenu, parseDynamicRoutes, toRouteVO } from "@/utils";
 
 /**
- * 权限快照刷新的单飞 Promise。
- * 值为 null 时表示当前没有正在进行的刷新任务。
+ * 权限快照刷新的单飞 Promise
+ * 值为 null 时表示当前没有正在进行的刷新任务
  */
 let _snapshotPromise: Promise<boolean> | null = null;
 
@@ -76,8 +76,8 @@ export const useRouteStore = defineStore("route-store", {
         this.createRoutes(data);
 
         // 将常量路由中的公共页面（首页、个人中心等）转换为 RouteVO，
-        // 与动态路由合并后统一生成侧边菜单，确保公共页面也出现在菜单中。
-        // 注意：Root（"/"）本身是 Layout 容器，不作为菜单项，只取其 children。
+        // 与动态路由合并后统一生成侧边菜单，确保公共页面也出现在菜单中
+        // 注意：Root（"/"）本身是 Layout 容器，不作为菜单项，只取其 children
         const publicRoutes: AppRoute.RouteVO[] = constantRoutes
           .flatMap((route) => (route.path === "/" && route.children ? route.children : route))
           .map(toRouteVO);
@@ -100,14 +100,14 @@ export const useRouteStore = defineStore("route-store", {
     },
 
     /**
-     * 将动态路由注册到 Vue Router，并更新 store 中的路由快照。
+     * 将动态路由注册到 Vue Router，并更新 store 中的路由快照
      *
      * 执行顺序：
      * 1. 先调用 setRedirect 设置各层 redirect（操作原始 RouteVO，
-     *    必须在 parseDynamicRoutes 拍平之前，否则树形结构已被破坏）。
-     * 2. 调用 parseDynamicRoutes 将 RouteVO 转换为 RouteRecordRaw。
-     * 3. 逐条 addRoute 注册到运行时路由表。
-     * 4. 将常量路由与动态路由合并保存，供其他模块（如面包屑）读取。
+     *    必须在 parseDynamicRoutes 拍平之前，否则树形结构已被破坏）
+     * 2. 调用 parseDynamicRoutes 将 RouteVO 转换为 RouteRecordRaw
+     * 3. 逐条 addRoute 注册到运行时路由表
+     * 4. 将常量路由与动态路由合并保存，供其他模块（如面包屑）读取
      *
      * @param userRoutes - 后端返回的用户动态路由（RouteVO 格式，树形结构）
      */
@@ -127,12 +127,12 @@ export const useRouteStore = defineStore("route-store", {
 
     /**
      * 递归为路由树中每个有子路由的节点设置 redirect，
-     * 使其默认重定向到第一个非外链子路由。
+     * 使其默认重定向到第一个非外链子路由
      *
      * 作用：用户访问父级路径（如 /system）时，自动跳转到第一个子页面
-     * （如 /system/user），避免出现空白页或 404。
+     * （如 /system/user），避免出现空白页或 404
      *
-     * 注意：外链路由（HTTP URL）不设置 redirect，直接跳过。
+     * 注意：外链路由（HTTP URL）不设置 redirect，直接跳过
      *
      * @param routes     - 待处理的路由数组（树形）
      * @param parentPath - 父级路由的完整路径，递归时传入，初始为空字符串
@@ -159,13 +159,13 @@ export const useRouteStore = defineStore("route-store", {
     },
 
     /**
-     * 根据路由配置生成 Naive UI 侧边菜单数据。
+     * 根据路由配置生成 Naive UI 侧边菜单数据
      *
      * 处理逻辑：
-     * - 调用 processMenu 将每条 RouteVO 转换为 MenuOption。
-     * - 过滤掉 key 为 undefined 的无效项（通常是 hidden 路由或异常数据）。
+     * - 调用 processMenu 将每条 RouteVO 转换为 MenuOption
+     * - 过滤掉 key 为 undefined 的无效项（通常是 hidden 路由或异常数据）
      *
-     * 菜单数据存入 state.menus，由侧边栏组件直接消费。
+     * 菜单数据存入 state.menus，由侧边栏组件直接消费
      *
      * @param userRoutes - 已合并公共路由的完整路由列表（RouteVO 格式）
      */
@@ -176,12 +176,12 @@ export const useRouteStore = defineStore("route-store", {
     },
 
     /**
-     * 设置当前高亮的菜单项 key。
+     * 设置当前高亮的菜单项 key
      *
      * 由 beforeResolve 钩子调用，key 通常取自 route.fullPath（去掉 query）
-     * 或 route.meta.activeMenu（用于在子页面中手动指定高亮的父菜单）。
+     * 或 route.meta.activeMenu（用于在子页面中手动指定高亮的父菜单）
      *
-     * 相同 key 不重复赋值，避免触发不必要的响应式更新。
+     * 相同 key 不重复赋值，避免触发不必要的响应式更新
      *
      * @param key - 菜单项的 key（与路由 fullPath 对应）
      */
@@ -192,14 +192,14 @@ export const useRouteStore = defineStore("route-store", {
     },
 
     /**
-     * 从 Vue Router 中移除所有动态路由，仅保留常量路由。
+     * 从 Vue Router 中移除所有动态路由，仅保留常量路由
      *
      * 实现方式：
-     * 1. 收集所有常量路由（含其直接子路由）的 name 到 Set。
-     * 2. 遍历当前运行时路由表，将不在 Set 中的路由逐一 removeRoute。
+     * 1. 收集所有常量路由（含其直接子路由）的 name 到 Set
+     * 2. 遍历当前运行时路由表，将不在 Set 中的路由逐一 removeRoute
      *
      * 使用场景：退出登录或切换账号时，需要清除上一个用户的权限路由，
-     * 防止新账号在未刷新页面的情况下访问到旧账号的页面。
+     * 防止新账号在未刷新页面的情况下访问到旧账号的页面
      */
     resetDynamicRoutes() {
       // 构建常量路由 name 白名单（含一级子路由，如 Home、Profile）
@@ -219,16 +219,16 @@ export const useRouteStore = defineStore("route-store", {
     },
 
     /**
-     * 完整重置路由模块：移除动态路由 + 重置 store 状态至初始值。
+     * 完整重置路由模块：移除动态路由 + 重置 store 状态至初始值
      *
      * 应在以下时机调用：
-     * - 用户主动退出登录。
-     * - Token 失效被动登出。
-     * - 切换账号前的清理。
+     * - 用户主动退出登录
+     * - Token 失效被动登出
+     * - 切换账号前的清理
      *
      * 调用顺序：先 resetDynamicRoutes（操作 Vue Router），
      * 再 $reset（清空 Pinia state），避免组件在 state 清空后
-     * 仍短暂读取到旧的菜单/路由数据。
+     * 仍短暂读取到旧的菜单/路由数据
      */
     resetRouteStore() {
       this.resetDynamicRoutes();

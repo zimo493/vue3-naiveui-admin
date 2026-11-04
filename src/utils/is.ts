@@ -89,7 +89,9 @@ export const isElement = (val: unknown): val is Element => isObject(val) && !!va
 
 export const isServer = typeof window === "undefined";
 
-// 是否为图片节点
+/**
+ * 是否为图片节点
+ */
 export function isImageDom(o: Element) {
   return o && ["IMAGE", "IMG"].includes(o.tagName);
 }
