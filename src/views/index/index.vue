@@ -99,19 +99,19 @@
             <n-flex text-16px vertical>
               <n-flex justify="space-between" align="center">
                 <n-flex>
-                  <n-number-animation
-                    show-separator
-                    :from="999"
-                    :to="visitOverviewData.todayUvCount"
-                  />
-                  <n-text :type="getType(visitOverviewData.pvGrowthRate)">
+                  <n-number-animation show-separator :from="999" :to="visitSummary.todayUv" />
+                  <n-text :type="getType(visitSummary.uvGrowthRate)">
                     <Icones
-                      v-if="visitOverviewData.uvGrowthRate !== 0"
-                      :icon="visitOverviewData.uvGrowthRate > 0 ? up : down"
+                      v-if="visitSummary.uvGrowthRate != null"
+                      :icon="visitSummary.uvGrowthRate > 0 ? up : down"
                       :size="12"
                     />
                     <span class="text-xs">
-                      {{ formatGrowthRate(visitOverviewData.uvGrowthRate) }}
+                      {{
+                        visitSummary.uvGrowthRate == null
+                          ? "--"
+                          : formatGrowthRate(visitSummary.uvGrowthRate)
+                      }}
                     </span>
                   </n-text>
                 </n-flex>
@@ -119,7 +119,7 @@
               </n-flex>
               <n-flex justify="space-between" align="center" text-sm text-gray>
                 <span>{{ t("home.card.totalVisits") }}</span>
-                <n-number-animation show-separator :from="0" :to="visitOverviewData.todayPvCount" />
+                <n-number-animation show-separator :from="0" :to="visitSummary.todayPv" />
               </n-flex>
             </n-flex>
           </n-flex>
@@ -154,19 +154,19 @@
             <n-flex text-16px vertical>
               <n-flex justify="space-between" align="center">
                 <n-flex>
-                  <n-number-animation
-                    show-separator
-                    :from="999"
-                    :to="visitOverviewData.todayPvCount"
-                  />
-                  <n-text :type="getType(visitOverviewData.pvGrowthRate)">
+                  <n-number-animation show-separator :from="999" :to="visitSummary.todayPv" />
+                  <n-text :type="getType(visitSummary.pvGrowthRate)">
                     <Icones
-                      v-if="visitOverviewData.pvGrowthRate !== 0"
-                      :icon="visitOverviewData.pvGrowthRate > 0 ? up : down"
+                      v-if="visitSummary.pvGrowthRate != null"
+                      :icon="visitSummary.pvGrowthRate > 0 ? up : down"
                       :size="12"
                     />
                     <span class="text-xs">
-                      {{ formatGrowthRate(visitOverviewData.pvGrowthRate) }}
+                      {{
+                        visitSummary.pvGrowthRate == null
+                          ? "--"
+                          : formatGrowthRate(visitSummary.pvGrowthRate)
+                      }}
                     </span>
                   </n-text>
                 </n-flex>
@@ -174,7 +174,7 @@
               </n-flex>
               <n-flex justify="space-between" align="center" text-sm text-gray>
                 <span>{{ t("home.card.totalView") }}</span>
-                <n-number-animation show-separator :from="0" :to="visitOverviewData.totalPvCount" />
+                <n-number-animation show-separator :from="0" :to="visitSummary.totalPv" />
               </n-flex>
             </n-flex>
           </n-flex>
@@ -234,7 +234,7 @@
 
 <script lang="tsx" setup>
 import { type EChartsOption } from "echarts";
-import LogAPI from "@/api/system/log";
+import AnalyticsAPI from "@/api/analytics";
 import { formatDate, formatDateTime } from "@/utils";
 import { useLoading, useOnlineCount, useResponsive } from "@/hooks";
 
@@ -265,8 +265,8 @@ onMounted(() => {
   chartRef.value?.initOptions(defaultOptions.value);
   // 获取访问趋势数据
   fetchVisitTrendData();
-  // 获取访客统计数据
-  fetchVisitOverviewData();
+  // 获取访问汇总数据
+  fetchVisitSummary();
 });
 
 const aboutList = computed(() => [
@@ -513,36 +513,41 @@ const formattedTime = computed(() =>
 const fetchVisitTrendData = () => {
   const [startDate, endDate] = dateRange.value!;
 
-  LogAPI.getVisitTrend({
+  AnalyticsAPI.getVisitTrend({
     startDate: formatDate(startDate),
     endDate: formatDate(endDate),
   }).then((data) => updateCharts(data));
 };
 
 const chartRef = useTemplateRef("chart");
-const updateCharts = (data: Log.VisitTrendVO) => {
+const updateCharts = (data: Analytics.VisitTrend) => {
+  const dates = data.points.map((point) => point.date);
+  const pvList = data.points.map((point) => point.pv);
+  const uvList = data.points.map((point) => point.uv);
   chartRef.value?.updateCharts({
-    xAxis: { data: data.dates },
-    series: [{ data: data.pvList }, { data: data.uvList }],
+    xAxis: { data: dates },
+    series: [{ data: pvList }, { data: uvList }],
   });
 };
 
 /**
- * 获取访客统计数据
+ * 获取访问汇总数据
  */
-// 访客统计数据
-const visitOverviewData = ref<Log.VisitOverviewVO>({
-  todayUvCount: 0,
-  uvGrowthRate: 0,
-  totalUvCount: 0,
-  todayPvCount: 0,
-  pvGrowthRate: 0,
-  totalPvCount: 0,
+// 访问汇总数据
+const visitSummary = ref<Analytics.VisitSummary>({
+  todayUv: 0,
+  yesterdayUv: 0,
+  totalUv: 0,
+  todayPv: 0,
+  yesterdayPv: 0,
+  totalPv: 0,
+  uvGrowthRate: null,
+  pvGrowthRate: null,
 });
-const fetchVisitOverviewData = () => {
+const fetchVisitSummary = () => {
   startLoading();
-  LogAPI.getVisitOverview()
-    .then((data) => (visitOverviewData.value = data))
+  AnalyticsAPI.getVisitSummary()
+    .then((data) => (visitSummary.value = data))
     .finally(() => endLoading());
 };
 

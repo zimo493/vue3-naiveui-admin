@@ -50,38 +50,4 @@ declare namespace Log {
     /** 操作时间 */
     createTime?: string;
   }
-
-  /**  访问趋势视图对象 */
-  interface VisitTrendVO {
-    /** 日期列表 */
-    dates: string[];
-    /** 浏览量(PV) */
-    pvList: number[];
-    /** 访客数(UV) */
-    uvList: number[];
-  }
-
-  /** 访问趋势查询参数 */
-  interface VisitTrendQuery {
-    /** 开始日期 */
-    startDate: string;
-    /** 结束日期 */
-    endDate: string;
-  }
-
-  /**  访问统计 */
-  interface VisitOverviewVO {
-    /** 今日访客数(UV) */
-    todayUvCount: number;
-    /** 总访客数 */
-    totalUvCount: number;
-    /** 访客数同比增长率（相对于昨天同一时间段的增长率） */
-    uvGrowthRate: number;
-    /** 今日浏览量(PV) */
-    todayPvCount: number;
-    /** 总浏览量 */
-    totalPvCount: number;
-    /** 同比增长率（相对于昨天同一时间段的增长率） */
-    pvGrowthRate: number;
-  }
 }
