@@ -245,8 +245,8 @@ const handleEdit = ({ id }: Dept.VO) => {
   DeptAPI.getFormData(id).then((data) => {
     Object.assign(modelValue.value, data);
     endSpin();
+    drawerFormRef.value?.open(t("dept.edit"), modelValue.value);
   });
-  drawerFormRef.value?.open(t("dept.edit"), modelValue.value);
 };
 
 /**
