@@ -87,7 +87,7 @@
       ref="drawerForm"
       v-model="modelValue"
       :form="editFormConfig"
-      :loading="spin"
+      :loading="submitting"
       @submit="submitForm"
     />
 
@@ -110,15 +110,7 @@ import {
 
 import { MIMETYPE } from "@/enums";
 import { useDict, useLoading, useResponsive } from "@/hooks";
-import {
-  spin,
-  startSpin,
-  endSpin,
-  exportFile,
-  InquiryBox,
-  executeAsync,
-  statusOptions,
-} from "@/utils";
+import { startSpin, endSpin, exportFile, InquiryBox, statusOptions } from "@/utils";
 
 import DeptAPI from "@/api/system/dept";
 import UserAPI from "@/api/system/user";
@@ -150,6 +142,7 @@ const deptOptions = ref<OptionItem[]>([]); // 部门下拉数据源
 const pattern = ref<string>(""); // 搜索过滤
 
 const roleOptions = ref<OptionItem[]>([]); // 角色下拉数据源
+const submitting = ref<boolean>(false); // 表单提交状态
 
 /**
  * 查询部门下拉树结构
@@ -449,14 +442,19 @@ const openDrawer = (row?: User.VO) => {
 /**
  * 表单提交
  */
-const submitForm = (val: User.Form) =>
-  executeAsync(
-    () => (val.id ? UserAPI.update(val.id, val) : UserAPI.create(val)),
-    () => {
-      drawerFormRef.value?.close();
-      handleQuery();
-    },
-  );
+const submitForm = async (val: User.Form) => {
+  submitting.value = true;
+  try {
+    await (val.id ? UserAPI.update(val.id, val) : UserAPI.create(val));
+    window.$message.success(t("message.operateSuccess"));
+    drawerFormRef.value?.close();
+    handleQuery();
+  } catch (error) {
+    console.error(error);
+  } finally {
+    submitting.value = false;
+  }
+};
 
 // 重置密码
 const newPassword = ref<{

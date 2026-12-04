@@ -15,7 +15,7 @@
     <!-- 详情 -->
     <n-modal
       v-model:show="showModal"
-      style="width: 720px; max-height: 600px"
+      style="width: 760px; max-height: 600px"
       :title="t('log.detail')"
       draggable
       preset="card"

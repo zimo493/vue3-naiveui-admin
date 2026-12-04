@@ -78,13 +78,15 @@
         <component :is="getPublishStatusTag(viewValue.publishStatus)" />
       </template>
       <template #content>
-        <div pt="[.4rem]" v-html="viewValue.content" />
+        <div pt="[.4rem]" v-html="previewContentHtml" />
       </template>
     </ModalForm>
   </div>
 </template>
 
 <script lang="tsx" setup>
+import DOMPurify from "dompurify";
+
 import NoticeAPI from "@/api/system/notice";
 import { useDict, useLoading, useResponsive } from "@/hooks";
 import { endSpin, startSpin } from "@/utils";
@@ -124,6 +126,12 @@ onMounted(getUnread);
 // 查看详情
 const modalViewRef = useTemplateRef("modalView");
 const viewValue = ref<Notice.DetailVO>({});
+
+// 详情富文本先净化再渲染，防 stored XSS
+const previewContentHtml = computed(() =>
+  DOMPurify.sanitize(viewValue.value.content ?? "", { USE_PROFILES: { html: true } }),
+);
+
 const viewConfig = ref<FormProTypes.FormItemConfig[]>([
   { name: "title", label: t("tableHeader.title") + ": " },
   { name: "publishStatus", label: t("tableHeader.status") + ": ", span: 12 },
