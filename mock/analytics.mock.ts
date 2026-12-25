@@ -57,13 +57,4 @@ export default defineMock([
       };
     },
   },
-  {
-    url: "analytics/users/summary",
-    method: ["GET"],
-    body: {
-      code: "00000",
-      data: { total: 128 },
-      msg: "一切ok",
-    },
-  },
 ]);

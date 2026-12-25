@@ -54,7 +54,6 @@
           {{ t("button.downloadTemplate") }}
         </n-button>
       </n-flex>
-      <!-- <div v-html="error"></div> -->
     </n-flex>
     <template #action>
       <n-flex justify="end">
@@ -97,9 +96,7 @@ defineExpose({
   },
 });
 
-/**
- * 导入成功后通知父组件刷新
- */
+// 导入成功后通知父组件刷新
 const emit = defineEmits<{
   (e: "success"): void;
 }>();

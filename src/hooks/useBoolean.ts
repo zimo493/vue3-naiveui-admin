@@ -1,7 +1,5 @@
-/**
- * 布尔组合式函数
- * @param initValue 初始值，默认为false
- */
+// 布尔组合式函数
+// @param initValue 初始值，默认为false
 export function useBoolean(initValue = false) {
   const bool = ref(initValue);
 

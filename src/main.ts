@@ -6,12 +6,12 @@ import { setupSse, setupAppVersion } from "@/plugins";
 import AppVue from "@/App";
 import AppLoading from "@/components/app-loading.vue";
 
-/** 载入全局loading加载状态 */
+// 载入全局loading加载状态
 const appLoading: App<Element> = createApp(AppLoading);
 
 appLoading.mount("#appLoading");
 
-/** 创建vue实例 */
+// 创建vue实例
 const app: App<Element> = createApp(AppVue);
 
 /** 注册模块 指令/静态资源 */

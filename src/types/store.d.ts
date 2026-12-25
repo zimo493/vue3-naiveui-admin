@@ -1,6 +1,8 @@
 /* Store仓库状态类型 */
 declare namespace Status {
-  /** app-store */
+  /**
+   * app-store
+   */
   type TransitionAnimation =
     | ""
     | "fade-slide"
@@ -56,20 +58,28 @@ declare namespace Status {
     value: "bar" | "arrow-circle";
   }
 
-  /** 主题颜色类型 */
+  /**
+   * 主题颜色类型
+   */
   type ThemeColorType = "primary" | "info" | "success" | "warning" | "error";
 
-  /** auth-store */
+  /**
+   * auth-store
+   */
   interface Auth {
     userInfo: User.Info;
   }
 
-  /** dict-store */
+  /**
+   * dict-store
+   */
   interface Dict {
     dict: Record<string, DictData.Option[]>;
   }
 
-  /** route-store */
+  /**
+   * route-store
+   */
   interface Routes {
     /** 是否初始化过路由 */
     isInitAuthRoute: boolean;
@@ -81,7 +91,9 @@ declare namespace Status {
     routes: import("vue-router").RouteRecordRaw[];
   }
 
-  /** tab-store */
+  /**
+   * tab-store
+   */
   interface Tab {
     pinTabs: import("vue-router").RouteLocationNormalized[];
     tabs: import("vue-router").RouteLocationNormalized[];
@@ -90,7 +102,9 @@ declare namespace Status {
     currentTabPath: string;
   }
 
-  /** watermark-store */
+  /**
+   * watermark-store
+   */
   interface Watermark {
     config: Omit<
       import("naive-ui").WatermarkProps,

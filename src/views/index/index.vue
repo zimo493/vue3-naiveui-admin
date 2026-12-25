@@ -570,11 +570,9 @@ function formatGrowthRate(growthRate: number) {
 }
 
 /**
- * 根据增长率计算对应的 CSS 类名
- *
- * @param growthRate - 增长率数值
+ * 根据增长率计算标签类型
  */
-const getType = (growthRate?: number) => {
+const getType = (growthRate?: number | null) => {
   if (!growthRate) {
     return "info";
   }

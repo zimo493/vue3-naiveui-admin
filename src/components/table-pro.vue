@@ -187,14 +187,10 @@ defineOptions({ name: "TablePro" });
 
 const { t } = useI18n();
 
-/**
- * 上抛分页、排序与选中变化
- */
+// 上抛分页、排序与选中变化
 const emit = defineEmits<Emits>();
 
-/**
- * 表格容器：数据列、分页与搜索配置
- */
+// 表格容器：数据列、分页与搜索配置
 const props = withDefaults(defineProps<Props<T>>(), {
   tableData: () => [],
   columns: () => [],

@@ -1,7 +1,7 @@
 import { createSSEStream } from "vite-plugin-mock-dev-server";
 import { defineMock } from "./base";
 
-/** 事件名取自前端 src/hooks/useSse 的监听（online-count / dict-change） */
+// 事件名取自前端 src/hooks/useSse 的监听（online-count / dict-change）
 const TOPIC = {
   ONLINE_COUNT: "online-count",
 } as const;
@@ -15,7 +15,7 @@ const TOPIC = {
  *  - 通知推送 / 撤回（notice / notice-revoke 事件）
  *
  * 此处只推送 online-users 与心跳：dict/notice 事件若自动推送，会在演示时
- * 无端清空字典缓存或弹出浏览器通知，故留空，需要时再手工补。
+ * 无端清空字典缓存或弹出浏览器通知，故留空，需要时再手工补
  */
 export default defineMock([
   {
@@ -25,9 +25,9 @@ export default defineMock([
       const sse = createSSEStream(req, res);
       const write = (event: string, data: string | object) => sse.write({ event, data });
 
-      // 连接后立即回一次在线人数，首页无需等待即可显示。
+      // 连接后立即回一次在线人数，首页无需等待即可显示
       // 注意：插件只支持 data 为 string | object，传数字会被丢弃（SSE 报文里没有 data 行），
-      // 因此这里传字符串，前端 JSON.parse('12') 得到的仍是数字，满足 Number.isFinite 校验。
+      // 因此这里传字符串，前端 JSON.parse('12') 得到的仍是数字，满足 Number.isFinite 校验
       write(TOPIC.ONLINE_COUNT, "12");
 
       // 之后每 10s 波动一次，演示实时刷新

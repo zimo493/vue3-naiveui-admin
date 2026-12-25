@@ -71,7 +71,7 @@
                 :src="captchaBase64"
                 alt="captchaCode"
               />
-              <n-text v-else depth="3" text="12px">点击获取验证码</n-text>
+              <n-text v-else depth="3" text="12px">{{ t("login.getCaptcha") }}</n-text>
             </n-el>
           </n-spin>
         </n-flex>
@@ -133,9 +133,7 @@ const route = useRoute();
 const t = useI18n().t;
 const authStore = useAuthStoreHook();
 
-/**
- * 切换注册或重置密码表单
- */
+// 切换注册或重置密码表单
 const emit = defineEmits(["update:modelValue"]);
 /**
  * 切换到注册或重置密码表单
@@ -206,19 +204,16 @@ const getCookie = () => {
  * 提交登录
  */
 const handleLoginSubmit = async () => {
-  // 1. 表单验证
   await formRef.value?.validate();
 
   try {
     loading.value = true;
 
-    // 2. 执行登录
     await authStore.login(model.value);
-
-    // 3. 勾选了需要记住密码设置在 cookie 中设置记住用户名和密码
     if (model.value.rememberMe) {
       const pwd = encrypt(model.value.password);
 
+      // 保存 10 天登录凭证
       local.set(
         "remember",
         {
@@ -229,11 +224,9 @@ const handleLoginSubmit = async () => {
         60 * 60 * 24 * 10,
       );
     } else {
-      // 否则移除
       local.remove("remember");
     }
 
-    // 4. 解析并跳转目标地址
     const redirect = resolveRedirectTarget(route.query);
 
     await router.push(redirect);
@@ -249,19 +242,13 @@ const handleLoginSubmit = async () => {
 };
 
 /**
- * 解析重定向目标
- * @param query 路由查询参数
- * @returns 标准化后的路由地址对象
+ * 解析重定向目标，失败时回退到首页
  */
 function resolveRedirectTarget(query: LocationQuery): RouteLocationRaw {
-  // 默认跳转路径
   const defaultPath = "/";
-
-  // 获取原始重定向路径
   const rawRedirect = (query.redirect as string) || defaultPath;
 
   try {
-    // 6. 使用Vue Router解析路径
     const resolved = router.resolve(rawRedirect);
 
     return {
@@ -269,7 +256,6 @@ function resolveRedirectTarget(query: LocationQuery): RouteLocationRaw {
       query: resolved.query,
     };
   } catch {
-    // 7. 异常处理：返回安全路径
     return { path: defaultPath };
   }
 }

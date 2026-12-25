@@ -4,9 +4,7 @@ import { PropType } from "vue";
 
 const { t } = useI18n();
 
-/**
- * 分页组件
- */
+// 分页组件
 const props = defineProps({
   count: {
     required: true,
@@ -38,9 +36,7 @@ const props = defineProps({
   },
 });
 
-/**
- * 页码或每页条数变化时回传
- */
+// 页码或每页条数变化时回传
 const emit = defineEmits(["pagination", "update:page", "update:limit"]);
 
 const currentPage = useVModel(props, "page", emit);

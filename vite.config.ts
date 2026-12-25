@@ -8,16 +8,11 @@ import Components from "unplugin-vue-components/vite";
 import Icons from "unplugin-icons/vite";
 import IconsResolver from "unplugin-icons/resolver";
 import { NaiveUiResolver } from "unplugin-vue-components/resolvers";
-import { FileSystemIconLoader } from "unplugin-icons/loaders";
 import { mockDevServerPlugin } from "vite-plugin-mock-dev-server";
 
-import {
-  name,
-  version,
-  engines,
-  dependencies,
-  devDependencies,
-} from "./package.json" with { type: "json" };
+import pkg from "./package.json" with { type: "json" };
+
+const { name, version, engines, dependencies, devDependencies } = pkg;
 
 // 平台信息与构建时间戳，注入为全局常量 __APP_INFO__
 const __APP_INFO__ = {
@@ -38,14 +33,14 @@ const htmlPlugin = (buildTimestamp: number): Plugin => ({
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   // 按 mode 加载 .env 文件
-  const env = loadEnv(mode, __dirname) as ImportMetaEnv;
+  const env = loadEnv(mode, import.meta.dirname) as ImportMetaEnv;
 
   return {
     // 基础路径：子路径部署由 VITE_BASE_URL 指定，未配置时等价于 /
     base: env.VITE_BASE_URL,
     resolve: {
       alias: {
-        "@": resolve(__dirname, "src"),
+        "@": resolve(import.meta.dirname, "src"),
       },
     },
     server: {
@@ -83,7 +78,7 @@ export default defineConfig(({ mode }) => {
                     build: {
                       serverPort: Number(env.VITE_MOCK_PORT) || 8082,
                       // 产物写到项目根下的 .deploy/mock-server，不混进前端 dist
-                      dist: resolve(__dirname, ".deploy/mock-server"),
+                      dist: resolve(import.meta.dirname, ".deploy/mock-server"),
                     },
                   }
                 : {},
@@ -103,38 +98,29 @@ export default defineConfig(({ mode }) => {
             "naive-ui": ["useDialog", "useMessage", "useNotification", "useLoadingBar"],
           },
         ],
-        include: [/\.[tj]sx?$/, /\.vue$/, /\.vue\?vue/, /\.md$/],
-        eslintrc: {
-          enabled: true,
-          filepath: "./.eslintrc-auto-import.json",
-          globalsPropValue: true,
-        },
+        include: [/\.[tj]sx?$/, /\.vue$/, /\.vue\?vue/],
         // 是否在 vue 模板中自动导入
         vueTemplate: true,
-        // 自动导入函数 TS 类型声明文件路径（false 关闭生成）
-        dts: "src/typings/auto-imports.d.ts",
+        // 默认不生成类型声明，需要时改用下面的 dts 路径
+        dts: false,
+        // dts: "types/auto-imports.d.ts",
       }),
       Components({
         resolvers: [
           NaiveUiResolver(),
           IconsResolver({
             prefix: false,
-            customCollections: ["svg-icons"],
           }),
         ],
         // 自定义组件位置（默认 src/components）
         dirs: ["src/components", "src/**/components"],
-        // 自动导入组件 TS 类型声明文件路径（false 关闭生成）
-        dts: "src/typings/components.d.ts",
+        // 默认不生成类型声明，需要时改用下面的 dts 路径
+        dts: false,
+        // dts: "types/components.d.ts",
       }),
       Icons({
         defaultStyle: "display:inline-block",
         compiler: "vue3",
-        customCollections: {
-          "svg-icons": FileSystemIconLoader("src/assets/svg-icons", (svg) =>
-            svg.replace(/^<svg /, '<svg fill="currentColor" width="1.2em" height="1.2em"'),
-          ),
-        },
       }),
     ],
     optimizeDeps: {
@@ -206,36 +192,19 @@ export default defineConfig(({ mode }) => {
               return "cropper";
             }
 
-            // 大型工具库独立分包
-            if (/[\\/]node_modules[\\/]lodash-es[\\/]/.test(id)) {
-              return "lodash";
-            }
+            // 工具库独立分包
             if (/[\\/]node_modules[\\/]@vueuse[\\/]/.test(id)) {
               return "vueuse";
             }
 
             // 其他工具库合并打包
-            if (
-              /[\\/]node_modules[\\/](axios|dayjs|radash|colord|qs|js-cookie|jsencrypt|nprogress)[\\/]/.test(
-                id,
-              )
-            ) {
+            if (/[\\/]node_modules[\\/](axios|dayjs|radash|colord|qs|jsencrypt)[\\/]/.test(id)) {
               return "utils";
             }
 
             // 图标库
             if (/[\\/]node_modules[\\/](@iconify|unplugin-icons)[\\/]/.test(id)) {
               return "icons";
-            }
-
-            // Excel 相关
-            if (/[\\/]node_modules[\\/]exceljs[\\/]/.test(id)) {
-              return "excel";
-            }
-
-            // WebSocket 相关
-            if (/[\\/]node_modules[\\/]@stomp[\\/]/.test(id)) {
-              return "websocket";
             }
           },
         },

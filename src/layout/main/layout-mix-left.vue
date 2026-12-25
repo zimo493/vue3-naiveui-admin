@@ -25,7 +25,6 @@
           :value="routeStore.activeMenu"
         />
       </n-scrollbar>
-      <!-- <CollButton /> -->
     </n-layout-sider>
     <n-layout-content
       class="h-full flex flex-col"
@@ -35,7 +34,6 @@
     >
       <n-layout-header bordered :position="appStore.fixed ? 'absolute' : 'static'" class="z-999">
         <div v-if="!appStore.contentFullScreen" class="h-50px flex-y-center justify-between">
-          <!-- <CollButton /> -->
           <n-menu
             ref="menu"
             mode="horizontal"
@@ -87,7 +85,7 @@ watch(
 const topMenu = ref<MenuOption[]>([]);
 const activeTopMenu = ref<string>("");
 const handleTopMenu = (menu: MenuOption[]) => {
-  topMenu.value = menu.map((item) => ({
+  topMenu.value = menu.map<MenuOption>((item) => ({
     icon: item.icon,
     label: item.label,
     key: item.key,
@@ -95,7 +93,7 @@ const handleTopMenu = (menu: MenuOption[]) => {
 };
 
 onMounted(() => {
-  handleTopMenu(routeStore.menus);
+  handleTopMenu(routeStore.menus as MenuOption[]);
 
   // 当前顶级菜单 key：匹配链中第一个能对应顶级菜单的路径
   const menuKeys = new Set<string>(
@@ -110,10 +108,9 @@ onMounted(() => {
 
 const sideMenu = ref<MenuOption[]>([]);
 const handleSideMenu = (key: string) => {
-  const routeMenu = routeStore.menus;
+  const routeMenu = routeStore.menus as MenuOption[];
 
-  const targetMenu = routeMenu.find((i): i is MenuOption => i.key === key) as
-    MenuOption | undefined;
+  const targetMenu = routeMenu.find((i) => i.key === key);
 
   if (targetMenu?.children?.length) {
     sideMenu.value = targetMenu.children ?? [];

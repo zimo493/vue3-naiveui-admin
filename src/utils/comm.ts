@@ -176,13 +176,6 @@ export const formatDateTime = (time: Date | string | number) =>
   parseTime(time, "YYYY-MM-DD HH:mm:ss");
 
 /**
- * 时间格式化
- * @param time 时间
- * @returns 时间格式化
- */
-export const formatTime = (time: Date | string | number) => parseTime(time, "HH:mm:ss");
-
-/**
  * 计算 JSON 字符串的大小并返回带单位的字符串
  * @param jsonString JSON 字符串
  * @returns 带单位的大小字符串

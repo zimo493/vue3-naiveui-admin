@@ -1,5 +1,5 @@
 <template>
-  <n-drawer v-model:show="modalVisible" :width="500">
+  <n-drawer v-model:show="modalVisible" :width="'min(90vw, 600px)'">
     <n-drawer-content :title="title">
       <template #header>
         <n-spin :show="loading">
@@ -77,9 +77,7 @@ defineOptions({ name: "DataScope" });
 
 const { t } = useI18n();
 
-/**
- * 保存成功后通知父组件刷新
- */
+// 保存成功后通知父组件刷新
 const emit = defineEmits<{
   (e: "success"): void;
 }>();

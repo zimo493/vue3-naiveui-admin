@@ -2,7 +2,7 @@
   <n-drawer
     v-model:show="modal.visible"
     v-bind="{
-      width: isMobile ? '100%' : 502,
+      width: isMobile ? '100%' : 'min(90vw, 600px)',
       placement: 'right',
       ...props.props,
       closeOnEsc: !isAllowClose,
@@ -17,7 +17,7 @@
           ref="formPro"
           v-model:model-value="modelValue"
           :form-config="showFormConfig"
-          :form-props="{ labelWidth: 'auto', ...(form?.props || {}) }"
+          :form-props="{ labelWidth: 100, ...(form?.props || {}) }"
           :grid-props="{ ...(form?.gridProps || {}) }"
         >
           <!-- 转发所有具名插槽 -->
@@ -77,7 +77,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 // 表单参数
 const modelValue = defineModel<T>("modelValue", {
-  default: () => ({}),
+  default: () => ({}) as T,
 });
 
 // 展示的表单配置
@@ -88,9 +88,7 @@ const showFormConfig = computed(() =>
   })),
 );
 
-/**
- * 提交或取消时触发
- */
+// 提交或取消时触发
 const emit = defineEmits<{
   (e: "submit", v: T): void;
   (e: "cancel"): void;
@@ -122,11 +120,7 @@ const cancel = () => {
 
 // 暴露表单实例方法
 const dialogFormInstance: DialogForm.Instance<T> = {
-  /**
-   * 打开弹窗
-   * @param title 标题
-   * @param data 表单数据
-   */
+  /** 打开弹窗并回填数据 */
   open: (title: string, data: T) => {
     modal.value = { title, visible: true };
     modelValue.value = unref(data);

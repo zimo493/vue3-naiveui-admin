@@ -1,5 +1,7 @@
 declare namespace Notice {
-  /** 通知公告分页查询参数 */
+  /**
+   * 通知公告分页查询参数
+   */
   interface Query extends BaseQueryParams {
     /** 标题 */
     title?: string;
@@ -11,7 +13,9 @@ declare namespace Notice {
     isRead?: number;
   }
 
-  /** 通知公告表单对象 */
+  /**
+   * 通知公告表单对象
+   */
   interface Form {
     id?: string;
     /** 通知标题 */
@@ -28,7 +32,9 @@ declare namespace Notice {
     targetUserIds?: string[];
   }
 
-  /** 通知公告分页对象 */
+  /**
+   * 通知公告分页对象
+   */
   interface VO {
     id: string;
     /** 通知标题 */

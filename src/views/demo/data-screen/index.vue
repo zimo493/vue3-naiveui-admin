@@ -1,7 +1,6 @@
 <template>
   <div class="dataScreen-container">
     <!-- 动态粒子背景 -->
-    <!-- <DynamicCanvas /> -->
     <!-- 适配屏幕容器 -->
     <div v-fit-screen p-t-10px flex flex-col>
       <!-- 头部区域 -->

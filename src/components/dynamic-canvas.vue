@@ -43,26 +43,11 @@ const canvasRef = useTemplateRef("canvas");
 const width = ref(window.innerWidth);
 const height = ref(window.innerHeight);
 
-// 常量
-/**
- * 初始粒子数量
- */
+// 粒子参数
 const INITIAL_PARTICLES = 180;
-/**
- * 粒子位置差值
- */
 const PARTICLE_DIFF = 200;
-/**
- * 速度
- */
 const VELOCITY = 0.04;
-/**
- * 旋转角度限制
- */
 const ROTATION_LIMIT = 360;
-/**
- * 相机Z轴位置(相机高度)
- */
 const CAMERA_Z = 150;
 
 // 辅助函数

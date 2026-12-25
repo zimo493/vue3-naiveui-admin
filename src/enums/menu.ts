@@ -1,6 +1,11 @@
-// 核心枚举定义
-export enum MenuTypeEnum {
-  CATALOG = "C", // 目录
-  MENU = "M", // 菜单
-  BUTTON = "B", // 按钮
+/**
+ * 菜单类型
+ */
+export const enum MenuTypeEnum {
+  /** 目录 */
+  CATALOG = "C",
+  /** 菜单 */
+  MENU = "M",
+  /** 按钮 */
+  BUTTON = "B",
 }

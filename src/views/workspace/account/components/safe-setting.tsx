@@ -20,7 +20,7 @@ export default defineComponent({
     const { phone, email } = toRefs(props);
     const { t } = useI18n();
 
-    /** 验证码倒计时 */
+    // 验证码倒计时
     const { mobileCountdown, emailCountdown, startMobileCountdown, startEmailCountdown } =
       useCountdown();
 

@@ -22,13 +22,10 @@ dist-ssr
 *.sw?
 
 .*cache
-.eslintrc-auto-import.json
-/src/typings/*.d.ts
 .history
 
-# 本地部署脚本与配置（含服务器地址与账号）
+# 本地部署脚本，不入库
 deploy.mjs
-deploy.config.mjs
 
 # mock 插件编译缓存（如 menu.mock.ts.<hash>.mjs）
 mock/*.mjs
@@ -36,6 +33,5 @@ mock/*.mjs
 # 独立 mock 服务的构建产物
 .deploy/
 
-# 本地部署与独立 mock 服务构建变量，不入库
+# 本地部署构建变量，不入库
 .env.youlai
-.env.mock

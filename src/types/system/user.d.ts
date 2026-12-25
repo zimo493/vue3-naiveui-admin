@@ -36,7 +36,9 @@ declare namespace User {
     createTime?: [string, string];
   }
 
-  /** 用户分页对象 */
+  /**
+   * 用户分页对象
+   */
   interface VO {
     /** 用户ID */
     id: string;
@@ -62,7 +64,9 @@ declare namespace User {
     username?: string;
   }
 
-  /** 用户表单类型 */
+  /**
+   * 用户表单类型
+   */
   export interface Form {
     /** 用户ID */
     id?: string;
@@ -86,7 +90,9 @@ declare namespace User {
     username?: string;
   }
 
-  /** 个人中心用户信息 */
+  /**
+   * 个人中心用户信息
+   */
   export interface ProfileVO {
     /** 用户ID */
     id?: string;
@@ -119,7 +125,9 @@ declare namespace User {
     createTime?: Date;
   }
 
-  /** 个人中心用户信息表单 */
+  /**
+   * 个人中心用户信息表单
+   */
   interface ProfileForm {
     /** 用户ID */
     id?: string;
@@ -143,7 +151,9 @@ declare namespace User {
     email?: string;
   }
 
-  /** 修改密码表单 */
+  /**
+   * 修改密码表单
+   */
   interface PasswordChangeForm {
     /** 原密码 */
     oldPassword?: string;
@@ -153,7 +163,9 @@ declare namespace User {
     confirmPassword?: string;
   }
 
-  /** 修改手机表单 */
+  /**
+   * 修改手机表单
+   */
   interface MobileUpdateForm {
     /** 手机号 */
     mobile?: string;
@@ -163,7 +175,9 @@ declare namespace User {
     password?: string;
   }
 
-  /** 修改邮箱表单 */
+  /**
+   * 修改邮箱表单
+   */
   interface EmailUpdateForm {
     /** 邮箱 */
     email?: string;
@@ -172,7 +186,9 @@ declare namespace User {
     /** 密码 */
     password?: string;
   }
-  /** 解绑表单 */
+  /**
+   * 解绑表单
+   */
   interface UnbindParams {
     /** 密码 */
     password?: string;

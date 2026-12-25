@@ -66,7 +66,9 @@ declare namespace DictData {
     tagType?: import("naive-ui").TagProps["type"] | "";
   }
 
-  /** 字典项列表 */
+  /**
+   * 字典项列表
+   */
   interface Option {
     /** 字典数据值 */
     value: string;

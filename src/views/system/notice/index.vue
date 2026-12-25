@@ -40,7 +40,7 @@
       ref="modalForm"
       v-model="modelValue"
       :form="editFormConfig"
-      :width="1000"
+      :width="960"
       :loading="spin"
       @submit="submitForm"
     >

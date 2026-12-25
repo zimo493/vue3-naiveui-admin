@@ -11,9 +11,6 @@ import vuePlugin from "eslint-plugin-vue";
 
 import skipFormatting from "@vue/eslint-config-prettier/skip-formatting";
 
-// 自动导入的全局变量
-import autoImportGlobals from "./.eslintrc-auto-import.json";
-
 // ESM 环境下的 __dirname 兼容
 import { dirname } from "path";
 import { fileURLToPath } from "url";
@@ -52,7 +49,6 @@ export default defineConfig(
         ...globals.browser,
         ...globals.node,
         ...globals.es2021,
-        ...autoImportGlobals.globals,
       },
       parserOptions: {
         ecmaVersion: "latest",

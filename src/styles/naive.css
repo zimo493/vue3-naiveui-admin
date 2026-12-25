@@ -8,11 +8,11 @@
   vertical-align: -0.3em;
 }
 
-.n-card > .n-card__content,         /* 低特异性选择器 */
+/* 伪类选择器提升特异性以覆盖组件内边距 */
+.n-card > .n-card__content,
 .n-card > .n-card__footer,
-.n-card > .n-card__content:first-child,  /* 高特异性选择器（带伪类） */
+.n-card > .n-card__content:first-child,
 .n-card > .n-card__footer:first-child {
-  /* 高特异性选择器（带伪类） */
   padding: 12px;
 }
 

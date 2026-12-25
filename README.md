@@ -1,321 +1,99 @@
 <div align="center">
   <h1>vue3-naiveui-admin</h1>
 
-![Vue.js](https://img.shields.io/badge/Vue-3.5.31-42B883?logo=vuedotjs)
-![Vite](https://img.shields.io/badge/Vite-8.0.3-bd34fe?logo=vite&logoColor=bd34fe)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?logo=typescript)
-![UnoCSS](https://img.shields.io/badge/UnoCSS-66.6.7-333?logo=unocss)
-![NaiveUI](https://img.shields.io/badge/NaiveUI-2.44.1-63e2b7.svg)
+![Vue](https://img.shields.io/badge/Vue-3.5-42B883?logo=vuedotjs)
+![Vite](https://img.shields.io/badge/Vite-8-bd34fe?logo=vite&logoColor=bd34fe)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript)
+![UnoCSS](https://img.shields.io/badge/UnoCSS-66-333?logo=unocss)
+![NaiveUI](https://img.shields.io/badge/NaiveUI-2-63e2b7)
 
 </div>
 
 ## 项目介绍
 
-🚀 **vue3-naiveui-admin** 是一个基于 `Vue3` + `Vite` + `TypeScript` + `Naive UI` 构建的**极简开箱即用**的企业级后台管理前端模板。
+基于 Vue 3.5 + Vite 8 + TypeScript + Naive UI 2 的企业级后台管理模板，支持 Pinia 状态管理、vue-i18n 国际化、UnoCSS、本地 Mock 与 SSE 实时推送。
 
-### 生态系统
+- 在线预览：https://admin.youlai.tech/naiveui
+- 使用文档：https://www.youlai.tech/docs/naiveui
+- 后端接口：与 [youlai-boot](https://gitee.com/youlaiorg/youlai-boot) 等后端共享 RESTful API 规范
+- 数据库脚本：[youlai_admin_naiveui.sql](https://www.youlai.tech/docs/sql/youlai_admin_naiveui.sql)
 
-| 项目                                                   | 说明         | 技术栈                      |
-| ------------------------------------------------------ | ------------ | --------------------------- |
-| **vue3-naiveui-admin**                                 | 🎯 当前项目  | Vue3 + NaiveUI + TypeScript |
-| [youlai-boot](https://gitee.com/youlaiorg/youlai-boot) | ☕ Java 后端 | Spring Boot + MyBatis Plus  |
-| [youlai-nest](https://gitee.com/youlaiorg/youlai-nest) | 🟢 Node 后端 | Nest.js + TypeORM           |
+## 核心封装
 
-### 多版本支持
+- 表单与表格：`FormPro`、`TablePro`、`DrawerForm`、`ModalForm`
+- 布局与主题：浅色/深色/自动模式、主题色自定义、水印、多级缓存页签、移动端适配
+- 实时通道：SSE（`src/hooks/useSse`），不使用 WebSocket
 
-> 💡 **Element Plus 版本同步更新**
+## 目录结构
 
-| 版本       | 说明               | 仓库地址                                                                   |
-| ---------- | ------------------ | -------------------------------------------------------------------------- |
-| **标准版** | 功能完整的管理系统 | [vue3-element-admin](https://gitee.com/youlaiorg/vue3-element-admin)       |
-| **精简版** | 轻量级开发模板     | [vue3-element-template](https://gitee.com/youlaiorg/vue3-element-template) |
-| **JS 版**  | JavaScript 版本    | [vue3-element-admin-js](https://gitee.com/youlaiorg/vue3-element-admin-js) |
-
-## 后端技术栈
-
-前端与以下后端共享同一套 RESTful API 规范，可无缝切换：
-
-| 项目 | 技术栈 | 说明 | 更新状态 |
-|:-----|:-------|:-----|:---------|
-| [youlai-boot](https://gitee.com/youlaiorg/youlai-boot) | Spring Boot + MyBatis-Plus | Java（主推） | ✅️ |
-| [youlai-nest](https://gitee.com/youlaiorg/youlai-nest) | NestJS + TypeORM | Node.js | ✅️ |
-| [youlai-gin](https://gitee.com/youlaiorg/youlai-gin) | Go + Gorm | Go | ✅️ |
-| [youlai-django](https://gitee.com/youlaiorg/youlai-django) | Django + DRF | Python | ✅️ |
-| [youlai-fastapi](https://gitee.com/youlaiorg/youlai-fastapi) | FastAPI + SQLAlchemy | Python | ✅️ |
-| [youlai-think](https://gitee.com/youlaiorg/youlai-think) | ThinkPHP + ThinkORM | PHP | ✅️ |
-| [youlai-aspnet](https://gitee.com/youlaiorg/youlai-aspnet) | ASP.NET Core + EF Core | C# | ✅️ |
-| [youlai-axum](https://gitee.com/youlaiorg/youlai-axum) | Axum + SeaORM | Rust | ✅️ |
-| [youlai-laravel](https://gitee.com/youlaiorg/youlai-laravel) | Laravel + Eloquent | PHP | ❌️ |
-
-## 快速链接
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <a href="https://vue.youlai.tech/naiveui" target="_blank">
-        <img src="https://img.shields.io/badge/🌐_在线预览-0052CC?style=for-the-badge" alt="在线预览" />
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://www.youlai.tech/docs/naiveui" target="_blank">
-        <img src="https://img.shields.io/badge/📚_使用文档-FF6B35?style=for-the-badge" alt="使用文档" />
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://gitee.com/zimo493/vue3-naiveui-admin" target="_blank">
-        <img src="https://img.shields.io/badge/💾_Gitee_仓库-C71D23?style=for-the-badge" alt="Gitee仓库" />
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/zimo493/vue3-naiveui-admin" target="_blank">
-        <img src="https://img.shields.io/badge/💾_GitHub_仓库-181717?style=for-the-badge" alt="GitHub仓库" />
-      </a>
-    </td>
-  </tr>
-</table>
-
-## 核心特性
-
-### 技术栈
-
-- **前端框架：** `Vue 3.5` + `Vite 7` + `TypeScript` + `TSX`
-- **UI 组件库：** `Naive UI` - 简洁、现代的 Vue 3 组件库
-- **CSS 框架：** `UnoCSS` - 原子化 CSS 引擎
-- **状态管理：** `Pinia` + 持久化插件 - 替代 Vuex
-- **网络请求：** `Axios` - 完整的 TypeScript 封装
-
-### 组件封装
-
-- **表单组件：** 基于 `Naive UI` 二次封装的 `FormPro` 组件
-- **表格组件：** 基于 `FormPro` 封装的 `TablePro` 组件
-- **弹窗组件：** `DrawerForm`、`ModalForm` - 提升开发效率
-- **页面缓存：** `KeepAlive` 支持多级缓存
-
-### 界面设计
-
-- **主题适配：** 浅色/深色/自动模式，保持 `Naive UI` 原生风格
-- **自定义主题：** 支持主题色自定义和页面过渡动效
-- **响应式布局：** 完美适配桌面端和移动端
-
-### 代码规范
-
-- **代码约束：** `ESLint` + `Prettier` + `Stylelint` + `EditorConfig`
-- **Git 规范：** `Husky` + `Lint-staged` + `Commitlint` + `Commitizen`
-- **提交格式：** 使用 `cz-git` 规范化 Git 提交信息
-
-## 项目目录
-
-<details>
-<summary> vue3-naiveui-admin </summary>
-
-```ini
-├─ .husky                   # Git 提交钩子
-├─ .vscode                  # VSCode 推荐配置
-├─ build                    # 构建文件配置
-│  ├─ buildOptions.ts        # Vite构建配置
-│  ├─ cssOptions.ts          # CSS 配置
-│  ├─ htmlPlugin.ts          # 自定义Vite插件
-│  ├─ index.ts               # 构建入口
-│  ├─ optimizeDepsOptions.ts # 依赖优化配置
-│  ├─ pluginsOptions.ts      # 插件配置
-│  ├─ resolveOptions.ts      # 路径配置
-│  └─ serverOptions.ts       # 开发服务器配置
-├─ locales                  # 国际化文件
-├─ public                   # 静态资源文件（该文件夹不会被打包）
-├─ src                      # 源代码
-│  ├─ api                   # API 接口管理
-│  ├─ assets                # 静态资源文件
-│     └── svg-icons          # 自定义svg图标资源(图标选择器选择本地图标源)
-│  ├─ components            # 全局组件
-│  ├─ directives            # 全局指令文件
-│  ├─ enums                 # 枚举文件
-│  ├─ hooks                 # 常用 Hooks 封装
-│     ├── useSse/*           # SSE 订阅
-│     ├── index.ts           # 统一导出全局 Hooks
-│     ├── useBoolean.ts      # 组合式使用 Boolean
-│     ├── useCompRef.ts      # 组合式使用 ref
-│     ├── useDict.ts         # 获取字典数据
-│     ├── useKeepTicking.ts  # 组合式定时器钩子方法
-│     ├── useLoading.ts      # 组合式使用Loading方法
-│     ├── useRange.ts        # 列表搜索时间范围处理方法
-│     └── useResponsive.ts   # 响应式布局
-│  ├─ layout                # 框架布局模块
-│     ├── components         # 布局内部组件
-│     ├── main               # 布局框架
-│     └── index.txs          # 布局组件基座
-│  ├─ modules               # 全局模块注册
-│     ├── assets.ts          # 静态资源
-│     ├── directives.ts      # 指令
-│     └── i18n.ts            # 多语言
-│  ├─ plugins               # 全局插件注册
-│     ├── appVersion.ts      # App更新提示刷新
-│     ├── index.ts           # 统一导出
-│     └── sse.ts             # SSE 订阅
-│  ├─ router                # 路由管理
-│     ├── modules            # 路由模块
-│         ├── guard.ts        # 路由守卫配置
-│         └── routes.ts       # 本地静态页面路由
-│     └── index.ts           # 实例化路由导出
-│  ├─ store                 # pinia store
-│     ├── modules            # store模块
-│         ├── app.ts     # 样式布局设置相关存储
-│         ├── auth.ts         # 用户权限相关存储
-│         ├── dict.ts         # 字典相关存储
-│         ├── routes.ts       # 路由相关存储
-│         ├── tab.ts          # Tab页签相关存储
-│         └── watermark.ts    # 水印相关存储
-│     └── index.ts           # 实例化仓库导出
-│  ├─ styles                # 全局样式文件
-│     ├── index.css          # 统一导出出口
-│     ├── naive.css          # 修改NaiveUI原有样式
-│     ├── reset.css          # 重置样式css
-│     ├── transition.css     # 过渡样式css
-│     └── wangEditor.css     # wangEditor富文本编辑器样式
-│  ├─ types                 # 全局 ts 声明
-│  ├─ typings               # 自动导入类型文件(此目录可删除,启动项目后会自动生成)
-│     ├── auto-imports.d.ts  # 自动导入方法类型文件
-│     └── components.d.ts    # 自动导入组件类型文件
-│  ├─ utils                 # 常用工具库
-│     ├── comm.ts            # 常用工具方法
-│     ├── i18n.ts            # 国际化方法
-│     ├── icon.ts            # 图标工具
-│     ├── index.ts           # 工具类统一导出出口
-│     ├── is.ts              # 各种判断方法
-│     ├── jsencrypt.ts       # encrypt加密解密方法
-│     ├── request.ts         # axios 请求封装
-│     ├── router.ts          # 路由工具
-│     ├── spin.ts            # 加载动画和通用异步操作封装工具
-│     ├── storage.ts         # 存储封装工具
-│     └── theme.ts           # 主题配置
-│  ├─ views                 # 项目所有页面
-│  ├─ App.tsx               # APP根组件
-│  └─ main.ts               # 项目入口文件
-├─ .env.development        # 开发环境配置
-├─ .env.production         # 生产环境配置
-├─ .eslintrc-auto-import.json  # eslint 自动引入配置文件
-├─ .gitignore              # 忽略 git 提交
-├─ .prettierignore         # prettier 忽略文件
-├─ .stylelintignore        # stylelint 忽略文件
-├─ commitlint.config.mjs   # 代码提交规则配置
-├─ eslint.config.ts        # eslint 规则配置
-├─ index.html              # 入口 html
-├─ LICENSE                 # 开源协议文件
-├─ package.json            # 依赖包管理
-├─ pnpm-lock.json          # 依赖包包版本锁定文件
-├─ prettier.config.mjs     # prettier 规则配置
-├─ README.md               # README 介绍
-├─ stylelint.config.mjs    # stylelint 规则配置
-├─ tsconfig.json           # typescript 全局配置
-├─ unocss.config.js        # unocss 配置
-└─ vite.config.ts          # vite 全局配置文件
+```text
+├─ locales                # 国际化语言包（zhCN / enUS / zhTW）
+├─ mock                   # 本地与独立部署 Mock 接口
+├─ public                 # 静态资源
+├─ src
+│  ├─ api                 # 接口定义
+│  ├─ assets              # 本地图标与静态资源
+│  ├─ components          # 全局自动导入组件（kebab-case 文件）
+│  ├─ directives          # 自定义指令（glob 自动注册）
+│  ├─ enums               # const enum 协议码与业务码
+│  ├─ hooks               # 组合式函数（含 useSse）
+│  ├─ layout              # 布局框架与布局内组件
+│  ├─ modules             # main.ts 自动注册的全局模块（i18n、指令、静态资源）
+│  ├─ plugins             # 应用初始化插件（SSE、版本检测）
+│  ├─ router              # 路由实例、静态路由与守卫
+│  ├─ store               # Pinia store（models/）
+│  ├─ styles              # 全局样式
+│  ├─ types               # 全局类型声明（.d.ts）
+│  ├─ utils               # 工具方法与 axios 封装
+│  └─ views               # 页面（登录 login、个人区 workspace、错误页 internal、首页 index）
+├─ types                  # 手工维护的自动导入类型快照（auto-imports.d.ts、components.d.ts）
+└─ vite.config.ts         # Vite 配置
 ```
 
-</details>
+## 本地启动
 
-## 项目启动
-
-### 后端启动
-
-- 后端安装请拉取 [有来开源组织/youlai-boot](https://gitee.com/youlaiorg/youlai-boot) 源代码。
-- 数据库脚本：[youlai_admin.sql](https://www.youlai.tech/docs/sql/youlai_admin_naiveui.sql)
-
-### 前端启动
+要求 Node.js `^22.22.1 || >=24.0.0`、pnpm 10。
 
 ```bash
-# 全局安装 pnpm
-npm install pnpm -g
-
-# 设置pnpm镜像
-pnpm config set registry https://registry.npmmirror.com
-
-# 安装依赖
 pnpm install
-
-# 启动运行
 pnpm dev
 ```
 
-## Git 提交规范
+开发服务默认端口 `5173`，默认开启本地 Mock（`VITE_MOCK_ENABLED=true`），Mock 未覆盖的接口按 `.env.development` 的 `VITE_PROXY_TARGET` 转发（默认 `https://www.youlai.tech`）。
 
-项目使用 `commitizen` + `cz-git` 规范化提交信息：
-
-```bash
-# 规范化提交（推荐）
-pnpm commit
-
-# 或使用传统方式
-git commit -m "feat: 添加新功能"
-```
-
-![](https://foruda.gitee.com/images/1687755823165218215/c1705416_716974.png)
-
-| 类型       | 说明         | 示例                          |
-| ---------- | ------------ | ----------------------------- |
-| `feat`     | ✨ 新功能    | `feat: 添加用户管理功能`      |
-| `fix`      | 🐛 修复Bug   | `fix: 修复登录页面验证码问题` |
-| `docs`     | 📝 文档更新  | `docs: 更新README安装说明`    |
-| `style`    | 💄 代码格式  | `style: 统一代码缩进格式`     |
-| `refactor` | ♻️ 代码重构  | `refactor: 优化用户服务逻辑`  |
-| `perf`     | ⚡ 性能优化  | `perf: 优化表格渲染性能`      |
-| `test`     | ✅ 测试相关  | `test: 添加登录功能单元测试`  |
-| `chore`    | 🔧 构建/工具 | `chore: 更新依赖包版本`       |
-
-## AI 编程
-
-本项目配套 [Agent Skill](https://skills.sh/youlaitech/youlai-skills)，安装后 AI 编程助手会自动遵循本项目的 Vue3 开发规范（命名、目录结构、UnoCSS、组件与 API 约定）。支持 CodeBuddy、Claude Code、Cursor、Codex、GitHub Copilot 等 70+ Agent。
+常用检查命令：
 
 ```bash
-npx skills add https://github.com/youlaitech/youlai-skills --skill vue
+pnpm check          # type-check + eslint + prettier --check + stylelint
+pnpm type-check     # vue-tsc 类型检查
+pnpm build          # 类型检查 + 生产构建
+pnpm build:mock     # Mock 模式构建，额外产出独立 mock 服务到 .deploy/mock-server
 ```
+
+`types/auto-imports.d.ts`、`types/components.d.ts` 为手工维护的快照（`dts: false`）。新增自动导入符号时优先显式 `import`；确需更新快照时临时开启 `dts` 路径生成后改回 `false`。
 
 ## 项目部署
 
-```bash
-# 项目打包
-pnpm build  # 参考package.json "scripts" 配置
-```
+使用本地 `deploy.mjs`（已 gitignore，不入库，含服务器信息），执行 `pnpm deploy`。需预先配置 SSH 免密登录，且部署目标 nginx 已配置 `/naiveui` 与 `/naiveui-mock-api` 转发。
 
-> 将打包生成在 `dist` 目录下的文件拷贝至服务器 `/website/dist` 目录下
+脚本执行 `pnpm build:mock` 后同时部署两部分：
 
-> 不直接在 `nginx.conf` 中配置，单独配置方便后期维护。
+- 前端产物 `dist/` 上传到 `TARGET`（演示站为 `/data/nginx/html/naiveui`）
+- 独立 Mock 服务 `.deploy/mock-server/` 上传到 `MOCK_TARGET`（默认 `/data/mock/naiveui`），用 Docker 或 pm2 运行
 
-> `nginx.conf` 默认会加载 `/etc/nginx/conf.d/*.conf` 文件
+`.env.mock` 的 `VITE_BASE_URL`、`VITE_API_BASE`、`VITE_MOCK_PORT` 必须与部署脚本常量和 nginx 配置一致。手动部署时也可只执行 `pnpm build:mock` 后自行上传上述产物，细节见根仓库 `README.md` §2.2。
 
-```bash
-# 创建 /etc/nginx/conf.d/admin.conf 文件
-vim /etc/nginx/conf.d/admin.conf
-```
+## Git 提交规范
 
-```shell
-# admin.conf 配置
-server {
-  listen 80;
-  server_name localhost;
-  location / {
-    root /website/dist; # 对应上传的文件夹路径
-    try_files $uri $uri/ /index.html; # 默认打开 index.html
-    index index.html;
-  }
-  # 反向代理配置
-  location /prod-api/ {
-    # localhost:8000 替换成实际的后端API地址，请注意末尾的 "/"
-    proxy_pass http://localhost:8000/;
-  }
-}
-```
-
----
+使用 Husky + lint-staged + Commitlint 约束提交，格式遵循 `<type>(<scope>): <subject>`（如 `fix(login): 修复验证码刷新失败`）。支持 `pnpm commit` 通过 cz-git 交互生成提交信息。
 
 ## 技术支持
 
-如果这个项目对你有帮助的话，请不吝给个 ⭐ **Star** 鼓励一下，让更多开发者受益！
-
-| 交流方式        | 联系信息                                                                     |
-| --------------- | ---------------------------------------------------------------------------- |
-| 📖 **使用文档** | [https://www.youlai.tech/docs/naiveui](https://www.youlai.tech/docs/naiveui) |
-| 🌐 **在线预览** | [https://vue.youlai.tech/naiveui](https://vue.youlai.tech/naiveui)           |
-| 💬 **问题反馈** | [提交 Issue](https://gitee.com/zimo493/vue3-naiveui-admin/issues)            |
----
+| 交流方式 | 联系信息 |
+| --- | --- |
+| 使用文档 | https://www.youlai.tech/docs/naiveui |
+| 在线预览 | https://admin.youlai.tech/naiveui |
+| 问题反馈 | [提交 Issue](https://gitee.com/zimo493/vue3-naiveui-admin/issues) |
 
 <table align="center">
   <tr>
@@ -335,5 +113,3 @@ server {
     </td>
   </tr>
 </table>
-
-<p align="center"><em>技术交流 · 问题反馈 · 商务合作</em></p>

@@ -1,7 +1,7 @@
 <template>
   <n-modal
     v-model:show="visible"
-    style="width: 1000px"
+    style="width: 960px"
     preset="card"
     :title="t('crontab.title')"
     :segmented="{ content: true, action: true }"
@@ -92,9 +92,7 @@ const { modelValue } = defineProps({
   modelValue: { type: String },
 });
 
-/**
- * 更新 Cron 表达式值
- */
+// 更新 Cron 表达式值
 const emit = defineEmits<{
   (e: "update:modelValue", v?: string): void;
 }>();

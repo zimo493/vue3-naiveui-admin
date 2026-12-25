@@ -25,8 +25,6 @@ interface ImportMetaEnv {
   VITE_MOCK_BUILD?: string;
   /** 独立 mock 服务监听端口 */
   VITE_MOCK_PORT?: string;
-  /** Websocket 地址 */
-  VITE_APP_WS_ENDPOINT: string;
   /** 默认语言 */
   VITE_DEFAULT_LANG: App.lang;
   /** 本地存储前缀 */

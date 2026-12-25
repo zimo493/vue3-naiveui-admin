@@ -311,6 +311,7 @@
     "username": "使用者名稱",
     "password": "密碼",
     "captcha": "驗證碼",
+    "getCaptcha": "點擊獲取驗證碼",
     "forget": "忘記密碼？",
     "rememberMe": "記住我",
     "noAccount": "您沒有帳號？",

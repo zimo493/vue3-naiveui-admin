@@ -86,15 +86,6 @@
                     </n-flex>
                   </div>
                 </n-flex>
-
-                <!-- <n-flex>
-                  <n-checkbox
-                    v-for="item in 24"
-                    :key="item"
-                    :value="item - 1"
-                    :label="zeroFill(item - 1)"
-                  />
-                </n-flex> -->
               </n-checkbox-group>
             </div>
           </n-flex>
@@ -113,9 +104,7 @@ const { modelValue } = defineProps({
   modelValue: { required: true, type: String },
 });
 
-/**
- * 更新时字段值
- */
+// 更新时字段值
 const emit = defineEmits<{
   (e: "update:modelValue", v: string): void;
 }>();

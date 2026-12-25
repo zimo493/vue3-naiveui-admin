@@ -4,7 +4,7 @@ import "@/styles/index.css";
 import { addCollection } from "@iconify/vue";
 
 /**
- * 离线图标集合（按"实际用到的图标"生成：91 个、约 76KB）
+ * 离线图标集合（按实际用到的图标生成）
  *
  * 图标名在 src 与 mock 里都是运行时字符串，走不了 unplugin-icons 的编译期导入，
  * 不注册的话 <Icon> 会向 api.iconify.design 实时拉取，域名不可达时图标即空白；

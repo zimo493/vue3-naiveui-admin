@@ -34,12 +34,6 @@ export default <RouteRecordRaw[]>[
     ],
   },
   {
-    path: "/test",
-    name: "Test",
-    component: () => import("@/views/test.vue"),
-    meta: { title: "组件测试页", icon: "icon-park-outline:test-tube", hidden: true },
-  },
-  {
     path: "/login",
     name: "Login",
     component: () => import("@/views/login/index.vue"),

@@ -6,7 +6,7 @@
     </n-card>
 
     <n-card :bordered="false" class="page-content" :title="t('routeNavigate.formTitle')">
-      <n-form :model="formData" label-width="80">
+      <n-form :model="formData" label-width="100">
         <n-form-item :label="t('routeNavigate.colName')" path="name">
           <n-input
             v-model:value="formData.name"

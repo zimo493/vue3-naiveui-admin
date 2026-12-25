@@ -110,9 +110,7 @@ const t = useI18n().t;
 
 onMounted(() => getCaptcha());
 
-/**
- * 切换登录或注册表单
- */
+// 切换登录或注册表单
 const emit = defineEmits(["update:modelValue"]);
 
 /**

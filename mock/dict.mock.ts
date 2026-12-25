@@ -2,7 +2,7 @@ import { defineMock } from "./base";
 
 /*
  * 字典 mock（内存态）
- * 数据取自 sql/youlai_admin.sql 的 sys_dict / sys_dict_item
+ * 初始数据对应后端 sys_dict / sys_dict_item 表
  *  - GET  dicts                             字典类型分页
  *  - GET  dicts/options                     字典类型下拉
  *  - GET  dicts/:dictCode/items             字典项分页（管理页）
@@ -10,7 +10,9 @@ import { defineMock } from "./base";
  * 前端直接消费 { value, label, tagType }，无需额外转换
  */
 
-/** 字典类型 */
+/**
+ * 字典类型
+ */
 interface DictRow {
   id: string;
   dictCode: string;
@@ -18,7 +20,9 @@ interface DictRow {
   status: number;
 }
 
-/** 字典项 */
+/**
+ * 字典项
+ */
 interface DictItemRow {
   id: string;
   dictCode: string;
@@ -30,14 +34,14 @@ interface DictItemRow {
   remark: string | null;
 }
 
-/** 字典类型数据 */
+// 字典类型数据
 const dictList: DictRow[] = [
   { id: "1", dictCode: "gender", name: "性别", status: 1 },
   { id: "2", dictCode: "notice_type", name: "通知类型", status: 1 },
   { id: "3", dictCode: "notice_level", name: "通知级别", status: 1 },
 ];
 
-/** 字典项数据（按 dictCode 分组） */
+// 字典项数据（按 dictCode 分组）
 const dictItemList: Record<string, DictItemRow[]> = {
   gender: [
     {

@@ -5,7 +5,7 @@
     v-bind="{
       ...defaultFormProps,
       ...formProps,
-      labelWidth: isMobile ? 'auto' : formProps.labelWidth,
+      labelWidth: isMobile ? 'auto' : (formProps.labelWidth ?? defaultFormProps.labelWidth),
     }"
   >
     <n-grid v-bind="{ ...defaultGridProps, ...gridProps }">
@@ -72,12 +72,10 @@ defineOptions({ name: "FormPro" });
 
 const { t } = useI18n();
 
-/**
- * 默认的FormProps
- */
+// 默认表单属性
 const defaultFormProps: FormProps = {
   labelPlacement: "left",
-  labelWidth: 80,
+  labelWidth: 100,
 };
 
 // 默认的GridProps
@@ -86,16 +84,12 @@ const defaultGridProps = computed((): GridProps => ({
   yGap: !isMobile.value ? 0 : 16,
 }));
 
-/**
- * 表单项通用的Props
- */
+// 表单项通用属性
 const baseProps: Record<string, any> = {
   clearable: true,
 };
 
-/**
- * 表单容器：表单配置、栅格布局与操作区设置
- */
+// 表单配置、栅格布局与操作区设置
 const {
   formConfig = [],
   formProps = {},
@@ -120,7 +114,7 @@ const { isMobile } = useResponsive();
 
 // 表单数据
 const modelValue = defineModel<T>("modelValue", {
-  default: () => ({}),
+  default: () => ({}) as T,
 });
 
 // 表单引用
@@ -284,9 +278,7 @@ const transformComponent =
     return container ? h(c, props, () => h(NFlex, {}, renderOptions)) : h(c, props, renderOptions);
   };
 
-/**
- * 组件映射表
- */
+// 组件映射表
 const componentMap: Record<string, Component> = {
   input: NInput,
   select: NSelect,

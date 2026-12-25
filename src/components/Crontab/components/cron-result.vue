@@ -1,9 +1,6 @@
 <template>
   <div class="popup-result">
     <template v-if="isShow">
-      <!-- <div>
-        <div v-for="item in resultList" :key="item">{{ item }}</div>
-      </div> -->
       <n-grid :x-gap="10" :y-gap="10" :cols="5">
         <n-grid-item v-for="item in resultList" :key="item">
           {{ item }}

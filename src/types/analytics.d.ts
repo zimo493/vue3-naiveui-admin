@@ -1,6 +1,10 @@
-/* 访问统计类型数据 */
+/**
+ * 访问统计类型
+ */
 declare namespace Analytics {
-  /** 访问汇总 */
+  /**
+   * 访问汇总
+   */
   interface VisitSummary {
     /** 今日访客数 */
     todayUv: number;
@@ -20,7 +24,9 @@ declare namespace Analytics {
     pvGrowthRate: number | null;
   }
 
-  /** 单日访问量 */
+  /**
+   * 单日访问量
+   */
   interface VisitTrendPoint {
     /** 日期 yyyy-MM-dd */
     date: string;
@@ -30,7 +36,9 @@ declare namespace Analytics {
     uv: number;
   }
 
-  /** 访问趋势查询参数 */
+  /**
+   * 访问趋势查询参数
+   */
   interface VisitTrendQuery {
     /** 开始日期 yyyy-MM-dd */
     startDate: string;
@@ -38,7 +46,9 @@ declare namespace Analytics {
     endDate: string;
   }
 
-  /** 访问趋势 */
+  /**
+   * 访问趋势
+   */
   interface VisitTrend {
     /** 查询开始日期 */
     startDate: string;
@@ -46,11 +56,5 @@ declare namespace Analytics {
     endDate: string;
     /** 逐日访问量 */
     points: VisitTrendPoint[];
-  }
-
-  /** 用户汇总 */
-  interface UserSummary {
-    /** 用户总数 */
-    total: number;
   }
 }

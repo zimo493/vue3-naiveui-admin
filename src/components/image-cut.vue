@@ -108,9 +108,7 @@ const { t } = useI18n();
 
 const { loading, startLoading, endLoading } = useLoading();
 
-/**
- * 裁剪提交时回传文件
- */
+// 裁剪提交时回传文件
 const emit = defineEmits({
   submit: (val: File) => val,
 });

@@ -2,7 +2,7 @@ import { defineMock } from "./base";
 
 /*
  * 用户 mock（内存态）
- * 数据取自 sql/youlai_admin.sql 的 sys_user（用户名与演示角色一一对应）
+ * 初始数据对应后端 sys_user 表
  * 注意本模板的接口差异：
  *  - 删除   DELETE /users/{ids}（逗号分隔批量），不是 /users/{id}
  *  - 重置密码 PUT   /users/{id}/reset-password?password=xxx
@@ -22,7 +22,7 @@ interface UserRow {
   createTime: string;
 }
 
-/** 列表数据 */
+// 列表数据
 const userList: UserRow[] = [
   {
     id: "1",
@@ -117,7 +117,7 @@ const userList: UserRow[] = [
   },
 ];
 
-/** 表单数据（含 deptId / roleIds） */
+// 表单数据（含 deptId / roleIds）
 const userMap: Record<string, UserRow & { deptId: string | null; roleIds: string[] }> = {
   "1": {
     id: "1",
@@ -228,7 +228,7 @@ const userMap: Record<string, UserRow & { deptId: string | null; roleIds: string
 
 let nextUserId = 100;
 
-/** 部门/角色映射 */
+// 部门/角色映射
 const DEPT_ID_NAME: Record<string, string> = {
   "1": "有来技术",
   "2": "研发部门",
@@ -245,7 +245,7 @@ const ROLE_ID_NAME: Record<string, string> = {
   "7": "自定义权限用户",
 };
 
-/** 当前登录用户的权限标识（取 sys_menu 中按钮的 perm） */
+// 当前登录用户的权限标识（取 sys_menu 中按钮的 perm）
 const ALL_PERMS: string[] = [
   "sys:user:list",
   "sys:user:create",

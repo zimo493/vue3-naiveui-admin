@@ -11,7 +11,7 @@ export const warningColor = "#ffb020";
 /** 默认错误色 */
 export const errorColor = "#f54e4e";
 
-/** 默认主题配置 */
+// 默认主题配置
 const themeConfig: GlobalThemeOverrides = {
   common: {
     primaryColor,

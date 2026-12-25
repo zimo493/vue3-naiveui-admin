@@ -1,34 +1,36 @@
 <script setup lang="ts">
 import { Icon } from "@iconify/vue";
 
-interface iconProps {
-  /* 图标名称 */
+interface IconProps {
+  /** 图标名称 */
   icon?: string;
-  /* 图标颜色 */
+  /** 图标颜色 */
   color?: string;
-  /* 图标大小 */
+  /** 图标大小 */
   size?: number;
-  /* 图标深度 */
+  /** 图标深度 */
   depth?: 1 | 2 | 3 | 4 | 5;
 }
-const props = withDefaults(defineProps<iconProps>(), {
+
+const localSvgs = import.meta.glob<string>("@/assets/svg-icons/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+const props = withDefaults(defineProps<IconProps>(), {
   size: 18,
 });
 
-const isLocal = computed(() => props.icon && props.icon.startsWith("local:"));
+const isLocal = computed(() => props.icon?.startsWith("local:"));
 
 /**
- * 解析本地图标名并返回组件
+ * 按 local: 前缀名取本地 SVG 原文
  */
 function getLocalIcon(icon: string) {
   const svgName = icon.replace("local:", "");
-  const svg = import.meta.glob<string>("@/assets/svg-icons/*.svg", {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  });
 
-  return svg[`/src/assets/svg-icons/${svgName}.svg`];
+  return localSvgs[`/src/assets/svg-icons/${svgName}.svg`];
 }
 </script>
 

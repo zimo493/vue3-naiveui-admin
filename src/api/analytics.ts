@@ -14,9 +14,4 @@ export default {
    */
   getVisitTrend: (params: Analytics.VisitTrendQuery) =>
     get<Analytics.VisitTrend>(`${ANALYTICS_BASE_URL}/visits/trend`, params),
-
-  /**
-   * 获取用户汇总
-   */
-  getUserSummary: () => get<Analytics.UserSummary>(`${ANALYTICS_BASE_URL}/users/summary`),
 };

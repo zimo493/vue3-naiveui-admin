@@ -101,7 +101,9 @@ export const useTabStore = defineStore("tab-store", {
 
       return _tabs.some((item) => item.fullPath === path);
     },
-    /* 设置当前激活的标签 */
+    /**
+     * 设置当前激活的标签
+     */
     async setCurrentTab(path: string) {
       await nextTick();
       this.currentTabPath = path;
@@ -109,24 +111,32 @@ export const useTabStore = defineStore("tab-store", {
     getTabIndex(path: string) {
       return this.tabs.findIndex((item: RouteLocationNormalized) => item.fullPath === path);
     },
-    /** 关闭当前标签打开新标签 */
+    /**
+     * 关闭当前标签打开新标签
+     */
     async closeCurrentTabOpenNew(path: string) {
       await this.closeTab(this.currentTabPath);
       await router.push(path);
     },
 
-    /** 添加缓存 */
+    /**
+     * 添加缓存
+     */
     addCache(path: string) {
       if (!this.cacheRoutes.includes(path)) {
         this.cacheRoutes.push(path);
       }
     },
-    /** 移除缓存 */
+    /**
+     * 移除缓存
+     */
     delCache(path: string) {
       this.cacheRoutes = this.cacheRoutes.filter((item) => item !== path);
     },
 
-    /** 设置缓存 */
+    /**
+     * 设置缓存
+     */
     setCache(routes: RouteLocationNormalized[]) {
       this.cacheRoutes = routes.filter((item) => item.meta?.keepAlive).map((item) => item.fullPath);
     },

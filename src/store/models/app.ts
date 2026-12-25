@@ -74,7 +74,9 @@ export const useAppStore = defineStore("app-store", {
       this.setBorderRadius(this.borderRadius);
     },
 
-    /* 设置语言 */
+    /**
+     * 设置语言
+     */
     setAppLang(lang: App.lang) {
       if (lang === this.lang) return;
       setLocale(lang);
@@ -82,7 +84,9 @@ export const useAppStore = defineStore("app-store", {
       this.lang = lang;
       void this.reloadPage();
     },
-    /* 设置题色 */
+    /**
+     * 设置题色
+     */
     setColor(type: Status.ThemeColorType, color: string) {
       const hoverColor = colord(color).lighten(0.06).toHex();
       const pressedColor = colord(color).darken(0.06).toHex();
@@ -93,28 +97,40 @@ export const useAppStore = defineStore("app-store", {
       set(this.theme, `common.${type}ColorPressed`, pressedColor);
       set(this.theme, `common.${type}ColorSuppl`, supplColor);
     },
-    /* 设置主色 */
+    /**
+     * 设置主色
+     */
     setPrimaryColor() {
       if (this.followPrimary) this.handleFollowPrimary(true);
       this.setColor("primary", this.primaryColor);
     },
-    /* 设置信息色 */
+    /**
+     * 设置信息色
+     */
     setInfoColor() {
       this.setColor("info", this.infoColor);
     },
-    /* 设置成功色 */
+    /**
+     * 设置成功色
+     */
     setSuccessColor() {
       this.setColor("success", this.successColor);
     },
-    /* 设置警告色 */
+    /**
+     * 设置警告色
+     */
     setWarningColor() {
       this.setColor("warning", this.warningColor);
     },
-    /* 设置错误色 */
+    /**
+     * 设置错误色
+     */
     setErrorColor() {
       this.setColor("error", this.errorColor);
     },
-    /** 信息色跟随主色 */
+    /**
+     * 信息色跟随主色
+     */
     handleFollowPrimary(checked: boolean) {
       this.followPrimary = checked;
       this.infoColor = checked ? this.primaryColor : infoColor;
@@ -123,16 +139,20 @@ export const useAppStore = defineStore("app-store", {
     setColorMode(mode: ThemeMode) {
       store.value = mode;
     },
-    /* 切换侧边栏收缩 */
+    /**
+     * 切换侧边栏收缩
+     */
     toggleCollapse() {
       this.collapsed = !this.collapsed;
     },
-    /* 切换全屏 */
+    /**
+     * 切换全屏
+     */
     async toggleFullScreen() {
       await toggle();
     },
     /**
-     * @description: 页面内容重载
+     * 页面内容重载
      * @param delay - 延迟毫秒数
      */
     reloadPage(delay = 600) {
@@ -145,22 +165,30 @@ export const useAppStore = defineStore("app-store", {
         }, delay);
       });
     },
-    /* 切换色弱模式 */
+    /**
+     * 切换色弱模式
+     */
     toggleColorWeak() {
       docEle.value.classList.toggle("color-weak");
       this.colorWeak = docEle.value.classList.contains("color-weak");
     },
-    /* 切换灰色模式 */
+    /**
+     * 切换灰色模式
+     */
     toggleGrayMode() {
       docEle.value.classList.toggle("gray-mode");
       this.grayMode = docEle.value.classList.contains("gray-mode");
     },
-    /* 设置边框圆角 */
+    /**
+     * 设置边框圆角
+     */
     setBorderRadius(radius: string) {
       this.borderRadius = radius;
       set(this.theme, "common.borderRadius", radius);
     },
-    /* 修改消息提示位置 */
+    /**
+     * 修改消息提示位置
+     */
     setPlacement(position: MessageProviderProps["placement"]) {
       this.placement = position;
       window.$message.info($t("message.placement"));

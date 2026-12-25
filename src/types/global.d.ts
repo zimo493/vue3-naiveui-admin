@@ -40,7 +40,9 @@ interface PageResult<T> {
   total: number;
 }
 
-/** LocalStorage */
+/**
+ * LocalStorage
+ */
 interface Local {
   /** 存储访问token */
   accessToken: string;
@@ -63,17 +65,23 @@ interface Local {
   };
 }
 
-/** SessionStorage */
+/**
+ * SessionStorage
+ */
 interface Session {}
 
-/** 表格展开、收起 */
+/**
+ * 表格展开、收起
+ */
 interface TableExpand {
   isExpandAll: boolean; // 全部展开
   show: boolean; // 是否显示 用于切换展开\收起
   expandedRowKeys?: Array<number | string>; // 默认展开的行
 }
 
-/** 抽屉表单 */
+/**
+ * 抽屉表单
+ */
 interface FormModal {
   title: string; // 标题
   visible: boolean; // 是否显示

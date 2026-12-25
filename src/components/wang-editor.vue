@@ -57,9 +57,7 @@ watch(
   { immediate: true },
 );
 
-/**
- * wangEditor 富文本编辑器
- */
+// wangEditor 富文本编辑器
 const props = defineProps({
   modelValue: {
     type: String,
@@ -71,9 +69,7 @@ const props = defineProps({
   },
 });
 
-/**
- * 内容变化时同步 v-model
- */
+// 内容变化时同步 v-model
 const emit = defineEmits(["update:modelValue"]);
 const modelValue = useVModel(props, "modelValue", emit);
 

@@ -2,14 +2,16 @@ import { defineMock } from "./base";
 
 /*
  * 菜单 mock（内存态）
- * 数据取自 sql/youlai_admin.sql 的 sys_menu（菜单编号与图标用该脚本里的值）
+ * 初始数据对应后端 sys_menu 表
  *  - GET  menus/routes   动态路由（RouteVO 树，供侧边菜单与 router.addRoute 使用）
  *  - GET  menus         菜单表格树（含按钮）
  *  - GET  menus/options 上级菜单下拉（可用 types=C,M 过滤按钮）
  *  - POST/PUT/DELETE    直接作用于内存数据，动态路由实时重算
  */
 
-/** 菜单行（对应 sys_menu 字段） */
+/**
+ * 菜单行（对应 sys_menu 字段）
+ */
 interface MenuRow {
   id: string;
   parentId: string;
@@ -30,7 +32,9 @@ interface MenuRow {
   params: Record<string, string> | null;
 }
 
-/** 路由节点（naiveui 的 AppRoute.RouteVO） */
+/**
+ * 路由节点（naiveui 的 AppRoute.RouteVO）
+ */
 interface RouteVO {
   path: string;
   name?: string;
@@ -48,7 +52,7 @@ interface RouteVO {
   children?: RouteVO[];
 }
 
-/** 菜单数据（内存态，与 sql/youlai_admin.sql 一致） */
+// 菜单数据（内存态，与 sql/youlai_admin.sql 一致）
 const menuList: MenuRow[] = [
   {
     id: "100",

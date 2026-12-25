@@ -48,9 +48,7 @@ interface RemoveFile extends FileInfo {
 
 const { t } = useI18n();
 
-/**
- * 上传成功或移除文件时触发
- */
+// 上传成功或移除文件时触发
 const emit = defineEmits({
   upload: (val: FileInfo) => val,
   remove: (val: RemoveFile) => val,

@@ -311,6 +311,7 @@
     "username": "Username",
     "password": "Password",
     "captcha": "Captcha",
+    "getCaptcha": "Get code",
     "forget": "Forgot password?",
     "rememberMe": "Remember me",
     "noAccount": "Don't have an account?",

@@ -21,7 +21,7 @@ export default defineComponent({
     const isEdit = ref(false); // 是否显示修改头像的图标
     const imageCutRef = useCompRef(ImageCut);
 
-    /** 用户信息 */
+    // 用户信息
     const { userProfile } = toRefs(props);
 
     const changeAvatar = () => imageCutRef.value?.open();

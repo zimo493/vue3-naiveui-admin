@@ -3,9 +3,7 @@ import type { FormInst } from "naive-ui";
 
 const t = useI18n().t;
 
-/**
- * 切换登录或重置密码表单
- */
+// 切换登录或重置密码表单
 const emit = defineEmits(["update:modelValue"]);
 
 const rules = {
@@ -34,7 +32,7 @@ const handleRegister = async () => {
     <n-h3 mt-0 depth="3" text-center>{{ t("resetPwd.reset") }}</n-h3>
     <n-form ref="form" :rules="rules" :model="model" :show-label="false" size="large">
       <n-form-item path="account">
-        <n-input v-model:value="model.account" clearable placeholder="请输入用户名">
+        <n-input v-model:value="model.account" clearable :placeholder="t('login.username')">
           <template #prefix>
             <Icones icon="ant-design:user-outlined" />
           </template>

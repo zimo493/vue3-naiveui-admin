@@ -89,9 +89,7 @@ const {
   ornamentalColor: { type: String },
 });
 
-/**
- * 图表初始化完成后回传实例
- */
+// 图表初始化完成后回传实例
 const emit = defineEmits<{
   (e: "onload", v: EChartsType): void;
 }>();

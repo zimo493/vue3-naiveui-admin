@@ -4,7 +4,9 @@ declare namespace Config {
     keywords?: string;
   }
 
-  /** 系统配置表单对象 */
+  /**
+   * 系统配置表单对象
+   */
   interface Form {
     /** 主键 */
     id?: string;
@@ -18,7 +20,9 @@ declare namespace Config {
     remark?: string;
   }
 
-  /** 系统配置分页对象 */
+  /**
+   * 系统配置分页对象
+   */
   interface VO {
     /** 主键 */
     id: string;

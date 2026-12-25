@@ -1,5 +1,7 @@
 declare namespace Dept {
-  /** 部门查询参数 */
+  /**
+   * 部门查询参数
+   */
   interface Query {
     /** 搜索关键字 */
     keywords?: string;
@@ -7,7 +9,9 @@ declare namespace Dept {
     status?: number;
   }
 
-  /** 部门类型 */
+  /**
+   * 部门类型
+   */
   interface VO {
     /** 子部门 */
     children?: VO[];
@@ -29,7 +33,9 @@ declare namespace Dept {
     updateTime?: Date;
   }
 
-  /** 部门表单类型 */
+  /**
+   * 部门表单类型
+   */
   interface Form {
     /** 部门ID(新增不填) */
     id?: string;

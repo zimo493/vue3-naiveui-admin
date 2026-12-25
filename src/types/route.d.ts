@@ -1,5 +1,7 @@
 declare namespace AppRoute {
-  /** RouteVO，路由对象 */
+  /**
+   * RouteVO，路由对象
+   */
   interface RouteVO {
     /** 子路由列表 */
     children: RouteVO[];
@@ -15,7 +17,9 @@ declare namespace AppRoute {
     redirect?: string;
   }
 
-  /** 单个路由所携带的meta标识 */
+  /**
+   * 单个路由所携带的meta标识
+   */
   interface RouteMeta {
     /** 菜单名称 */
     title?: string;

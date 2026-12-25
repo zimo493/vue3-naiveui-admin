@@ -1,5 +1,5 @@
 <template>
-  <n-drawer v-model:show="modal.visible" :width="502" :on-after-leave="cancel">
+  <n-drawer v-model:show="modal.visible" :width="'min(90vw, 600px)'" :on-after-leave="cancel">
     <n-drawer-content :title="modal.title">
       <n-spin :show="loading">
         <n-form
@@ -7,7 +7,7 @@
           :rules="rules"
           :model="modelValue"
           label-placement="left"
-          label-width="auto"
+          label-width="100"
         >
           <n-grid :x-gap="0" :y-gap="0">
             <n-form-item-grid-item :span="24" :label="t('menu.form.parentMenu')" path="parentId">
@@ -60,9 +60,6 @@
               :label="t('tableHeader.routeName')"
               path="routeName"
             >
-              <!-- <template #label>
-                <FormTipLabel :label="t('tableHeader.routeName')" :msg="t('menu.tip.routeName')" />
-              </template> -->
               <n-input
                 v-model:value="modelValue.routeName"
                 type="text"
@@ -243,9 +240,7 @@ const isExternalLink = computed(
 
 defineOptions({ name: "MenuEdit" });
 
-/**
- * 保存成功后通知父组件刷新
- */
+// 保存成功后通知父组件刷新
 const emit = defineEmits<{
   (e: "success"): void;
 }>();

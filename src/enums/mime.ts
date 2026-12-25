@@ -1,4 +1,7 @@
-export enum MIMETYPE {
+/**
+ * 文件 MIME 类型
+ */
+export const enum MIMETYPE {
   txt = "text/plain",
   html = "text/html",
   css = "text/css",

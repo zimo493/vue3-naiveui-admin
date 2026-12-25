@@ -375,7 +375,7 @@ export const warningColor = "${common?.warningColor}";
 /** 默认错误色 */
 export const errorColor = "${common?.errorColor}";
 
-/** 默认主题配置 */
+// 默认主题配置
 const themeConfig: GlobalThemeOverrides = {
   common: {
     primaryColor,

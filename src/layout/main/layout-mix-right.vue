@@ -8,7 +8,6 @@
     >
       <n-layout-header bordered :position="appStore.fixed ? 'absolute' : 'static'" class="z-999">
         <div v-if="!appStore.contentFullScreen" class="h-50px flex-y-center justify-between">
-          <!-- <CollButton /> -->
           <n-menu
             ref="menuInstRef"
             mode="horizontal"
@@ -56,7 +55,6 @@
           :value="routeStore.activeMenu"
         />
       </n-scrollbar>
-      <!-- <CollButton /> -->
     </n-layout-sider>
   </n-layout>
 </template>

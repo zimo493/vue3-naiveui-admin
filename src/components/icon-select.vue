@@ -23,7 +23,7 @@
     v-model:show="showModal"
     preset="card"
     :title="t('components.iconSelect.title')"
-    class="w-1010px"
+    class="w-960px"
   >
     <n-tabs
       :value="currentTab"
@@ -142,7 +142,7 @@ const { loading, startLoading, endLoading } = useLoading(false);
 
 const value = defineModel("modelValue", { type: String });
 
-/** 选择器提供的线上图标库（Iconify 官方接口） */
+// 选择器提供的线上图标库（Iconify 官方接口）
 const nameList = ["icon-park-outline", "ant-design", "ep", "f7", "line-md"];
 
 /**

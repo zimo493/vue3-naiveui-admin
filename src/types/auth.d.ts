@@ -1,6 +1,8 @@
 /* 登录类型数据 */
 declare namespace Auth {
-  /** 登录表单数据 */
+  /**
+   * 登录表单数据
+   */
   interface LoginFormData {
     /** 用户名 */
     username: string;
@@ -14,7 +16,9 @@ declare namespace Auth {
     rememberMe: boolean;
   }
 
-  /** 登录响应 */
+  /**
+   * 登录响应
+   */
   interface LoginResult {
     /** 访问令牌 */
     accessToken: string;
@@ -26,7 +30,9 @@ declare namespace Auth {
     expiresIn: number;
   }
 
-  /** 验证码信息 */
+  /**
+   * 验证码信息
+   */
   interface CaptchaInfo {
     /** 验证码缓存key */
     captchaId: string;

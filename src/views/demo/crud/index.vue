@@ -21,7 +21,6 @@
       <template #before>
         <n-button tertiary @click="msg('点击了搜索组件前置自定义按钮')">前置自定义按钮</n-button>
       </template>
-      <!-- <template #after><n-button>后置自定义按钮</n-button></template> -->
       <template #controls>
         <n-button type="primary" @click="openDrawer()">
           <template #icon>
@@ -82,7 +81,7 @@
       ref="modalForm"
       v-model="modelValue"
       :form="editFormConfig"
-      :width="800"
+      :width="760"
       :loading="spin"
       @submit="submitForm"
     >
@@ -110,7 +109,7 @@
       ref="modalView"
       v-model="viewValue"
       :form-config="viewConfig"
-      :width="580"
+      :width="600"
       :loading="spin"
       use-type="view"
     >

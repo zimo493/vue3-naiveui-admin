@@ -1,11 +1,15 @@
 declare namespace Menu {
-  /** 菜单查询参数 */
+  /**
+   * 菜单查询参数
+   */
   interface Query {
     /** 搜索关键字 */
     keywords?: string;
   }
 
-  /** 菜单视图对象 */
+  /**
+   * 菜单视图对象
+   */
   interface VO {
     /** 子菜单 */
     children?: VO[];
@@ -35,7 +39,9 @@ declare namespace Menu {
     visible?: number;
   }
 
-  /** 菜单表单对象 */
+  /**
+   * 菜单表单对象
+   */
   interface Form {
     /** 菜单ID */
     id?: string;

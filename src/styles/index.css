@@ -1,7 +1,7 @@
 @import url("./reset.css");
 @import url("./transition.css");
-@import url("./navie.css");
-@import url("./wangEditor.css");
+@import url("./naive.css");
+@import url("./wang-editor.css");
 
 html,
 body,
@@ -30,16 +30,4 @@ body,
 
 svg {
   outline: none;
-}
-
-.link-type,
-.link-type:focus {
-  padding: 4px 0;
-  color: #409eff;
-  cursor: pointer;
-}
-
-.link-type:hover {
-  color: #79bbff;
-  border-bottom: 1px solid #79bbff;
 }

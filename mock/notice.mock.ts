@@ -4,7 +4,7 @@ import { defineMock } from "./base";
  * 修改某条通知的字段（列表与表单两处数据一起改）
  *
  * 通知数据分两份：列表用 noticeList、表单/详情用 noticeMap，
- * 任何状态变更（发布/撤回/已读）都必须同时改两处，否则列表与表单会显示不一致。
+ * 任何状态变更（发布/撤回/已读）都必须同时改两处，否则列表与表单会显示不一致
  */
 function patchNotice(id: string, patch: Record<string, unknown>) {
   const row = noticeList.find((item) => item.id === String(id));

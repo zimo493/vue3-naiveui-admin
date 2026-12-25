@@ -2,7 +2,7 @@ import { defineMock } from "./base";
 
 /*
  * 角色 mock（内存态）
- * 数据取自 sql/youlai_admin.sql 的 sys_role；列表由 roleMap 派生，增删改即时生效
+ * 初始数据对应后端 sys_role 表；列表由 roleMap 派生，增删改即时生效
  * 注意：删除用 /roles/{ids}（支持逗号分隔批量）
  */
 
@@ -18,7 +18,7 @@ interface RoleRow {
   updateTime: string | null;
 }
 
-/** 角色数据（内存态） */
+// 角色数据（内存态）
 const roleMap: Record<string, RoleRow> = {
   "1": {
     id: "1",
@@ -93,7 +93,7 @@ const roleMap: Record<string, RoleRow> = {
   },
 };
 
-/** 菜单授权（内存态）：超级管理员/系统管理员默认全量 */
+// 菜单授权（内存态）：超级管理员/系统管理员默认全量
 const roleMenuIds: Record<string, string[]> = {};
 
 /** 新增角色 id 游标 */
@@ -138,7 +138,7 @@ export default defineMock([
     },
   },
 
-  // 角色编码下拉数据源（value 为角色编码，对齐后端 GET /roles/code-options）
+  // 角色编码下拉数据源（value 为角色编码，对应后端 GET /roles/code-options）
   {
     url: "roles/code-options",
     method: ["GET"],
@@ -266,7 +266,7 @@ export default defineMock([
   },
 ]);
 
-/** 全部菜单 id（与 mock/menu.mock.ts 的菜单数据一致） */
+// 全部菜单 id
 const ALL_MENU_IDS: string[] = [
   "100",
   "300",

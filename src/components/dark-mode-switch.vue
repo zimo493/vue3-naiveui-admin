@@ -24,7 +24,7 @@ const options = computed<Option[]>(() => [
 const renderLabel = (option: Option) =>
   h(NFlex, { align: "center" }, { default: () => [h(option.icon), option.label] });
 
-/** 组件映射 */
+// 组件映射
 const componentMap = {
   [ThemeMode.AUTO]: h(IconAuto),
   [ThemeMode.LIGHT]: h(IconSun),

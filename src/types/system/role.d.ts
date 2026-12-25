@@ -1,10 +1,14 @@
 declare namespace Role {
-  /** 角色分页查询参数 */
+  /**
+   * 角色分页查询参数
+   */
   interface Query extends BaseQueryParams {
     /** 搜索关键字 */
     keywords?: string;
   }
-  /** 角色分页对象 */
+  /**
+   * 角色分页对象
+   */
   interface VO {
     /** 角色ID */
     id: string;
@@ -22,7 +26,9 @@ declare namespace Role {
     updateTime?: Date;
   }
 
-  /** 角色表单对象 */
+  /**
+   * 角色表单对象
+   */
   interface Form {
     /** 角色ID */
     id?: string;

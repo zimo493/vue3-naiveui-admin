@@ -311,6 +311,7 @@
     "username": "用户名",
     "password": "密码",
     "captcha": "验证码",
+    "getCaptcha": "点击获取验证码",
     "forget": "忘记密码？",
     "rememberMe": "记住我",
     "noAccount": "您没有账号？",

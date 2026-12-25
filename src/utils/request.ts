@@ -14,13 +14,13 @@ interface RequestRecord {
   time: number;
 }
 
-/** 用 Map 按请求 key 存储最近一次提交记录，支持并发多条请求各自独立去重 */
+// 按请求 key 记录最近一次提交，并发请求各自独立去重
 const pendingRequests = new Map<string, RequestRecord>();
 
-/** 两次相同请求的最小间隔（ms），小于此值视为重复提交 */
+// 两次相同请求的最小间隔（ms），小于此值视为重复提交
 const REPEAT_INTERVAL_MS = 1000;
 
-/** 请求体积上限，超过此值跳过去重检测（避免序列化开销） */
+// 请求体积上限，超过此值跳过去重检测（避免序列化开销）
 const MAX_BODY_SIZE = 5 * 1024 * 1024;
 
 /**
@@ -270,7 +270,9 @@ function normalizeNetworkError(message: string): string {
 
 // #region Token 过期重试（单飞）
 
-/** 扩展 axios 请求配置，标记该请求是否已经过重试，防止无限循环 */
+/**
+ * 扩展 axios 请求配置，标记该请求是否已经过重试，防止无限循环
+ */
 type RetryableConfig = InternalAxiosRequestConfig & { __retry?: boolean };
 
 /**
@@ -313,15 +315,18 @@ export default service;
  *
  * 泛型 `T` 对应后端响应 `data` 字段的类型（响应拦截器已将 `data` 直接返回）
  */
+// 响应拦截器已将返回体解包为 data 字段，此处断言回 Promise<T>
 export const request = {
-  get: <T = null>(url: string, params?: unknown): Promise<T> => service.get(url, { params }),
+  get: <T = null>(url: string, params?: unknown): Promise<T> =>
+    service.get(url, { params }) as Promise<T>,
   post: <T = null>(url: string, data?: unknown, params?: unknown): Promise<T> =>
-    service.post(url, data, { params }),
+    service.post(url, data, { params }) as Promise<T>,
   put: <T = null>(url: string, data?: unknown, params?: unknown): Promise<T> =>
-    service.put(url, data, { params }),
+    service.put(url, data, { params }) as Promise<T>,
   del: <T = null>(url: string, params?: unknown, data?: unknown): Promise<T> =>
-    service.delete(url, { params, data }),
-  patch: <T = null>(url: string, data?: unknown): Promise<T> => service.patch(url, data),
+    service.delete(url, { params, data }) as Promise<T>,
+  patch: <T = null>(url: string, data?: unknown): Promise<T> =>
+    service.patch(url, data) as Promise<T>,
 };
 
 export const { get, post, put, del, patch } = request;
