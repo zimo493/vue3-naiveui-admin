@@ -5,7 +5,7 @@
     v-bind="{
       ...defaultFormProps,
       ...formProps,
-      labelWidth: isMobile ? 'auto' : (formProps.labelWidth ?? defaultFormProps.labelWidth),
+      labelWidth: isMobile ? 'auto' : formProps.labelWidth,
     }"
   >
     <n-grid v-bind="{ ...defaultGridProps, ...gridProps }">
