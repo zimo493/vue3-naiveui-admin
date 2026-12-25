@@ -8,6 +8,7 @@ import Components from "unplugin-vue-components/vite";
 import Icons from "unplugin-icons/vite";
 import IconsResolver from "unplugin-icons/resolver";
 import { NaiveUiResolver } from "unplugin-vue-components/resolvers";
+import { FileSystemIconLoader } from "unplugin-icons/loaders";
 import { mockDevServerPlugin } from "vite-plugin-mock-dev-server";
 
 import pkg from "./package.json" with { type: "json" };
@@ -110,6 +111,7 @@ export default defineConfig(({ mode }) => {
           NaiveUiResolver(),
           IconsResolver({
             prefix: false,
+            customCollections: ["svg-icons"],
           }),
         ],
         // 自定义组件位置（默认 src/components）
@@ -121,6 +123,11 @@ export default defineConfig(({ mode }) => {
       Icons({
         defaultStyle: "display:inline-block",
         compiler: "vue3",
+        customCollections: {
+          "svg-icons": FileSystemIconLoader("src/assets/svg-icons", (svg) =>
+            svg.replace(/^<svg /, '<svg fill="currentColor" width="1.2em" height="1.2em"'),
+          ),
+        },
       }),
     ],
     optimizeDeps: {
